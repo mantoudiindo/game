@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>合成大元寶｜2027 羊年招財挑戰</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-grad: linear-gradient(180deg, #f3e8ff 0%, #fce7f3 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --primary: #9333ea;
+      --primary-light: #c084fc;
+      --accent: #ec4899;
+      --text-dark: #4c1d95;
+      --text-muted: #7e22ce;
+      --border-soft: #e9d5ff;
+      --danger: #f43f5e;
+      --gold: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Zen Maru Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      padding: 12px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-bg);
+      padding: 10px 14px;
+      border-radius: 20px;
+      border: 2px solid var(--border-soft);
+      box-shadow: 0 4px 14px rgba(147, 51, 234, 0.1);
+    }
+
+    .title-area h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .level-badge {
+      font-size: 0.72rem;
+      background: #f3e8ff;
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 700;
+      border: 1px solid #d8b4fe;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      border: 2px solid var(--border-soft);
+      background: #fff;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .stats-bar {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--card-bg);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .goal-bar {
+      width: 100%;
+      background: var(--card-bg);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-dark);
+    }
+
+    .goal-target {
+      color: var(--accent);
+      background: #fdf2f8;
+      padding: 2px 8px;
+      border-radius: 99px;
+      border: 1px solid #fbcfe8;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    canvas {
+      background: #fffafe;
+      border: 4px solid #c084fc;
+      border-radius: 22px;
+      box-shadow: 0 10px 25px rgba(147, 51, 234, 0.16);
+      touch-action: none;
+      display: block;
+    }
+
+    .legend-bar {
+      width: 100%;
+      background: var(--card-bg);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      overflow-x: auto;
+      gap: 4px;
+    }
+
+    .legend-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 34px;
+      opacity: 0.4;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .legend-item.unlocked {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    .legend-emoji {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .legend-lv {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Overlay Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(76, 29, 149, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 350px;
+      background: #fff;
+      border-radius: 26px;
+      border: 4px solid #d8b4fe;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(76, 29, 149, 0.25);
+      animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-emoji {
+      font-size: 3.2rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--text-dark);
+    }
+
+    .modal-desc {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #6b21a8;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(168, 85, 247, 0.35);
+    }
+
+    .btn-shopee {
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(249, 115, 22, 0.35);
+    }
+
+    .btn-secondary {
+      background: #f3e8ff;
+      color: var(--primary);
+      border: 2px solid #d8b4fe;
+    }
+
+    .level-select-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .lv-btn {
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 2px solid var(--border-soft);
+      background: #faf5ff;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .lv-btn.active {
+      background: #e9d5ff;
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <div class="title-area">
+        <h1>🪙 合成大元寶 <span class="level-badge" id="levelBadge">第 1 關</span></h1>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="soundBtn" title="音效開關">🔊</button>
+        <button class="icon-btn" id="menuBtn" title="選擇關卡">📋</button>
+        <button class="icon-btn" id="restartBtn" title="重新開始">🔄</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-box">
+        <div class="stat-label">目前分數</div>
+        <div class="stat-value" id="scoreVal">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label" id="limitLabel">剩餘步數</div>
+        <div class="stat-value" id="limitVal">∞</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">最高紀錄</div>
+        <div class="stat-value" id="bestVal">0</div>
+      </div>
+    </div>
+
+    <div class="goal-bar">
+      <span id="goalText">目標：合出 🐑 且達 450 分</span>
+      <span class="goal-target" id="nextPreview">下一顆：🦐</span>
+    </div>
+
+    <div class="canvas-wrapper">
+      <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <div class="legend-bar" id="legendBar"></div>
+  </div>
+
+  <!-- Result / Win / Lose Modal -->
+  <div class="modal-overlay" id="resultModal">
+    <div class="modal-card">
+      <div class="modal-emoji" id="modalEmoji">🎉</div>
+      <h2 class="modal-title" id="modalTitle">恭喜過關！</h2>
+      <p class="modal-desc" id="modalDesc">太強了！你的招財手氣無人能敵！</p>
+      <div class="btn-group">
+        <a href="https://s.shopee.tw/3g6AWlnemq" target="_blank" rel="noopener noreferrer" class="btn btn-shopee">
+          🧧 去蝦皮挑 2027 羊年招財春聯
+        </a>
+        <button class="btn btn-primary" id="modalActionBtn">挑戰下一關 →</button>
+        <button class="btn btn-secondary" id="modalRetryBtn">再玩一次這關</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level Select Modal -->
+  <div class="modal-overlay" id="levelModal">
+    <div class="modal-card">
+      <div class="modal-emoji">🐑</div>
+      <h2 class="modal-title">選擇挑戰關卡</h2>
+      <p class="modal-desc">越後面越難，真正的高手才過得了第 4 關！</p>
+      <div class="level-select-grid" id="levelGrid"></div>
+      <button class="btn btn-secondary" id="closeLevelBtn">繼續遊戲</button>
+    </div>
+  </div>
+
+  <script>
+    // 8 階合成圖鑑
+    const ITEMS = [
+      { level: 1, name: '小蝦米', emoji: '🦐', radius: 17, color: '#fbcfe8', stroke: '#ec4899', score: 10 },
+      { level: 2, name: '銅板', emoji: '🪙', radius: 22, color: '#fef08a', stroke: '#eab308', score: 25 },
+      { level: 3, name: '紅包', emoji: '🧧', radius: 28, color: '#fecaca', stroke: '#ef4444', score: 50 },
+      { level: 4, name: '大吉橘', emoji: '🍊', radius: 34, color: '#fed7aa', stroke: '#f97316', score: 90 },
+      { level: 5, name: '好運旺來', emoji: '🍍', radius: 41, color: '#fde68a', stroke: '#d97706', score: 150 },
+      { level: 6, name: '招財福球', emoji: '🏮', radius: 49, color: '#f5d0fe', stroke: '#c026d3', score: 240 },
+      { level: 7, name: '2027招財羊', emoji: '🐑', radius: 57, color: '#e9d5ff', stroke: '#9333ea', score: 400 },
+      { level: 8, name: '終極金元寶', emoji: '💰', radius: 66, color: '#fef3c7', stroke: '#b45309', score: 800 }
+    ];
+
+    // 4 個高難度關卡設計
+    const LEVELS = [
+      {
+        id: 1,
+        name: '第 1 關：暖身聚財',
+        width: 360,
+        height: 490,
+        targetLevel: 7, // 招財羊
+        targetScore: 450,
+        maxDrops: Infinity,
+        spawnMax: 4,
+        obstacles: []
+      },
+      {
+        id: 2,
+        name: '第 2 關：狹窄聚寶盆',
+        width: 300,
+        height: 490,
+        targetLevel: 8, // 金元寶
+        targetScore: 900,
+        maxDrops: Infinity,
+        spawnMax: 4,
+        obstacles: []
+      },
+      {
+        id: 3,
+        name: '第 3 關：限時步數壓力',
+        width: 340,
+        height: 490,
+        targetLevel: 7,
+        targetScore: 1000,
+        maxDrops: 38,
+        spawnMax: 4,
+        obstacles: []
+      },
+      {
+        id: 4,
+        name: '第 4 關：地獄魔王關',
+        width: 320,
+        height: 500,
+        targetLevel: 8,
+        targetScore: 1500,
+        maxDrops: 45,
+        spawnMax: 4,
+        obstacles: [
+          { xRatio: 0.28, yRatio: 0.45, radius: 18 },
+          { xRatio: 0.72, yRatio: 0.45, radius: 18 }
+        ]
+      }
+    ];
+
+    const DANGER_Y = 85;
+    const DROP_Y = 48;
+    const GRAVITY = 0.42;
+
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let currentLevelIdx = 0;
+    let currentLevel = LEVELS[0];
+    let balls = [];
+    let particles = [];
+    let score = 0;
+    let bestScore = Number(localStorage.getItem('mantou_ingot_best') || 0);
+    let dropsUsed = 0;
+    let currentBallLevel = 1;
+    let nextBallLevel = 1;
+    let aimX = 180;
+    let canDrop = true;
+    let dropCooldown = 0;
+    let gameOver = false;
+    let gameWon = false;
+    let dangerTimer = 0;
+    let unlockedLevels = new Set([1]);
+    let soundEnabled = true;
+    let audioCtx = null;
+    let animId = null;
+
+    function playSound(type, level = 1) {
+      if (!soundEnabled) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+
+      if (type === 'drop') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.exponentialRampToValueAtTime(160, now + 0.08);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } else if (type === 'merge') {
+        osc.type = 'triangle';
+        const freq = 350 + level * 75;
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.45, now + 0.12);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      } else if (type === 'win') {
+        [523, 659, 784, 1046].forEach((f, i) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(f, now + i * 0.1);
+          g.gain.setValueAtTime(0.18, now + i * 0.1);
+          g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.1 + 0.25);
+          o.start(now + i * 0.1);
+          o.stop(now + i * 0.1 + 0.26);
+        });
+      }
+    }
+
+    function randomSpawnLevel() {
+      const r = Math.random();
+      if (r < 0.35) return 1;
+      if (r < 0.65) return 2;
+      if (r < 0.88) return 3;
+      return Math.min(4, currentLevel.spawnMax);
+    }
+
+    function initLegend() {
+      const bar = document.getElementById('legendBar');
+      bar.innerHTML = '';
+      ITEMS.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'legend-item' + (unlockedLevels.has(item.level) ? ' unlocked' : '');
+        div.id = `legend-${item.level}`;
+        div.innerHTML = `<span class="legend-emoji">${item.emoji}</span><span class="legend-lv">Lv.${item.level}</span>`;
+        bar.appendChild(div);
+      });
+    }
+
+    function updateLegend() {
+      ITEMS.forEach(item => {
+        const el = document.getElementById(`legend-${item.level}`);
+        if (el) el.classList.toggle('unlocked', unlockedLevels.has(item.level));
+      });
+    }
+
+    function startLevel(idx) {
+      currentLevelIdx = idx;
+      currentLevel = LEVELS[idx];
+      canvas.width = currentLevel.width;
+      canvas.height = currentLevel.height;
+
+      balls = [];
+      particles = [];
+      score = 0;
+      dropsUsed = 0;
+      dangerTimer = 0;
+      gameOver = false;
+      gameWon = false;
+      canDrop = true;
+      dropCooldown = 0;
+      unlockedLevels = new Set([1]);
+
+      currentBallLevel = randomSpawnLevel();
+      nextBallLevel = randomSpawnLevel();
+      aimX = currentLevel.width / 2;
+
+      document.getElementById('levelBadge').textContent = `第 ${currentLevel.id} 關`;
+      document.getElementById('scoreVal').textContent = '0';
+      document.getElementById('bestVal').textContent = bestScore;
+      updateLimitUI();
+      const targetEmoji = ITEMS[currentLevel.targetLevel - 1].emoji;
+      document.getElementById('goalText').textContent = `目標：合出 ${targetEmoji} 且達 ${currentLevel.targetScore} 分`;
+      document.getElementById('nextPreview').textContent = `下一顆：${ITEMS[nextBallLevel - 1].emoji}`;
+      initLegend();
+
+      document.getElementById('resultModal').classList.remove('active');
+      document.getElementById('levelModal').classList.remove('active');
+
+      if (!animId) loop();
+    }
+
+    function updateLimitUI() {
+      const rem = currentLevel.maxDrops === Infinity ? '∞' : Math.max(0, currentLevel.maxDrops - dropsUsed);
+      const el = document.getElementById('limitVal');
+      el.textContent = rem;
+      el.style.color = (typeof rem === 'number' && rem <= 5) ? 'var(--danger)' : 'var(--text-dark)';
+    }
+
+    function createParticles(x, y, color) {
+      for (let i = 0; i < 12; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 4;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          color,
+          size: 4 + Math.random() * 4
+        });
+      }
+    }
+
+    function dropBall() {
+      if (!canDrop || gameOver || gameWon || dropCooldown > 0) return;
+      if (currentLevel.maxDrops !== Infinity && dropsUsed >= currentLevel.maxDrops) return;
+
+      const spec = ITEMS[currentBallLevel - 1];
+      const clampedX = Math.max(spec.radius + 4, Math.min(currentLevel.width - spec.radius - 4, aimX));
+
+      balls.push({
+        id: Math.random(),
+        level: currentBallLevel,
+        x: clampedX,
+        y: DROP_Y,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: 1.5,
+        radius: spec.radius,
+        merged: false,
+        safeTime: 50
+      });
+
+      unlockedLevels.add(currentBallLevel);
+      updateLegend();
+      playSound('drop');
+
+      dropsUsed++;
+      updateLimitUI();
+
+      currentBallLevel = nextBallLevel;
+      nextBallLevel = randomSpawnLevel();
+      document.getElementById('nextPreview').textContent = `下一顆：${ITEMS[nextBallLevel - 1].emoji}`;
+      dropCooldown = 26;
+    }
+
+    function getPointerX(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      return (clientX - rect.left) * (canvas.width / rect.width);
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      if (gameOver || gameWon) return;
+      aimX = getPointerX(e);
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (gameOver || gameWon) return;
+      aimX = getPointerX(e);
+    });
+    canvas.addEventListener('pointerup', e => {
+      if (gameOver || gameWon) return;
+      dropBall();
+    });
+
+    function showModal(isWin) {
+      const modal = document.getElementById('resultModal');
+      const emoji = document.getElementById('modalEmoji');
+      const title = document.getElementById('modalTitle');
+      const desc = document.getElementById('modalDesc');
+      const actionBtn = document.getElementById('modalActionBtn');
+
+      if (isWin) {
+        playSound('win');
+        emoji.textContent = '🎉';
+        title.textContent = currentLevelIdx === LEVELS.length - 1 ? '全關卡制霸！你是財神爺！' : `第 ${currentLevel.id} 關 突破成功！`;
+        desc.innerHTML = `本次得分：<b>${score} 分</b><br>手氣超旺！2027 羊年一定要『洋洋得意』，順便挑組可愛春聯把好運貼回家～`;
+        if (currentLevelIdx < LEVELS.length - 1) {
+          actionBtn.style.display = 'inline-flex';
+          actionBtn.textContent = `挑戰第 ${currentLevel.id + 1} 關 →`;
+          actionBtn.onclick = () => startLevel(currentLevelIdx + 1);
+        } else {
+          actionBtn.style.display = 'none';
+        }
+      } else {
+        emoji.textContent = '🥹';
+        title.textContent = '差一點就破關了！';
+        desc.innerHTML = `本次得分：<b>${score} 分</b><br>好可惜呀～去蝦皮挑組招財春聯補補手氣，再回來挑戰吧！`;
+        actionBtn.style.display = 'inline-flex';
+        actionBtn.textContent = '不甘心！再戰一局';
+        actionBtn.onclick = () => startLevel(currentLevelIdx);
+      }
+
+      document.getElementById('modalRetryBtn').onclick = () => startLevel(currentLevelIdx);
+      modal.classList.add('active');
+    }
+
+    function updatePhysics() {
+      if (dropCooldown > 0) dropCooldown--;
+
+      // Gravity & Wall Collision
+      for (const b of balls) {
+        b.vy += GRAVITY;
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vx *= 0.992;
+        if (b.safeTime > 0) b.safeTime--;
+
+        if (b.x - b.radius < 0) {
+          b.x = b.radius;
+          b.vx = Math.abs(b.vx) * 0.5;
+        }
+        if (b.x + b.radius > currentLevel.width) {
+          b.x = currentLevel.width - b.radius;
+          b.vx = -Math.abs(b.vx) * 0.5;
+        }
+        if (b.y + b.radius > currentLevel.height) {
+          b.y = currentLevel.height - b.radius;
+          b.vy = -Math.abs(b.vy) * 0.25;
+          b.vx *= 0.92;
+        }
+
+        // Fixed Obstacles Collision (Lv 4)
+        for (const obs of currentLevel.obstacles) {
+          const ox = obs.xRatio * currentLevel.width;
+          const oy = obs.yRatio * currentLevel.height;
+          const dx = b.x - ox;
+          const dy = b.y - oy;
+          const dist = Math.hypot(dx, dy);
+          const minDist = b.radius + obs.radius;
+          if (dist < minDist && dist > 0) {
+            const nx = dx / dist;
+            const ny = dy / dist;
+            const overlap = minDist - dist;
+            b.x += nx * overlap;
+            b.y += ny * overlap;
+            const dot = b.vx * nx + b.vy * ny;
+            if (dot < 0) {
+              b.vx -= 1.4 * dot * nx;
+              b.vy -= 1.4 * dot * ny;
+            }
+          }
+        }
+      }
+
+      // Ball-to-Ball Collision & Merge (multiple solver iterations for stability)
+      const toRemove = new Set();
+      const toAdd = [];
+
+      for (let iter = 0; iter < 3; iter++) {
+        for (let i = 0; i < balls.length; i++) {
+          for (let j = i + 1; j < balls.length; j++) {
+            const a = balls[i];
+            const b = balls[j];
+            if (a.merged || b.merged || toRemove.has(a.id) || toRemove.has(b.id)) continue;
+
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const dist = Math.hypot(dx, dy);
+            const minDist = a.radius + b.radius;
+
+            if (dist < minDist && dist > 0.001) {
+              // Merge!
+              if (iter === 0 && a.level === b.level && a.level < ITEMS.length) {
+                a.merged = true;
+                b.merged = true;
+                toRemove.add(a.id);
+                toRemove.add(b.id);
+
+                const nextLv = a.level + 1;
+                const spec = ITEMS[nextLv - 1];
+                const mx = (a.x + b.x) / 2;
+                const my = (a.y + b.y) / 2;
+
+                toAdd.push({
+                  id: Math.random(),
+                  level: nextLv,
+                  x: mx,
+                  y: my,
+                  vx: 0,
+                  vy: -2.2,
+                  radius: spec.radius,
+                  merged: false,
+                  safeTime: 30
+                });
+
+                score += spec.score;
+                document.getElementById('scoreVal').textContent = score;
+                if (score > bestScore) {
+                  bestScore = score;
+                  localStorage.setItem('mantou_ingot_best', bestScore);
+                  document.getElementById('bestVal').textContent = bestScore;
+                }
+
+                unlockedLevels.add(nextLv);
+                updateLegend();
+                playSound('merge', nextLv);
+                createParticles(mx, my, spec.stroke);
+
+                // Check Win Condition
+                if (unlockedLevels.has(currentLevel.targetLevel) && score >= currentLevel.targetScore) {
+                  gameWon = true;
+                  setTimeout(() => showModal(true), 450);
+                }
+                continue;
+              }
+
+              // Bounce / Push apart
+              const nx = dx / dist;
+              const ny = dy / dist;
+              const overlap = (minDist - dist) * 0.5;
+              a.x -= nx * overlap;
+              a.y -= ny * overlap;
+              b.x += nx * overlap;
+              b.y += ny * overlap;
+
+              const rvx = b.vx - a.vx;
+              const rvy = b.vy - a.vy;
+              const relVel = rvx * nx + rvy * ny;
+              if (relVel < 0) {
+                const impulse = relVel * 0.65;
+                a.vx += impulse * nx;
+                a.vy += impulse * ny;
+                b.vx -= impulse * nx;
+                b.vy -= impulse * ny;
+              }
+            }
+          }
+        }
+      }
+
+      if (toRemove.size > 0) {
+        balls = balls.filter(b => !toRemove.has(b.id));
+        balls.push(...toAdd);
+      }
+
+      // Check Danger Line
+      let overLine = false;
+      for (const b of balls) {
+        if (b.safeTime <= 0 && b.y - b.radius < DANGER_Y) {
+          overLine = true;
+          break;
+        }
+      }
+
+      if (overLine) {
+        dangerTimer++;
+        if (dangerTimer > 95 && !gameWon) {
+          gameOver = true;
+          showModal(false);
+        }
+      } else {
+        dangerTimer = Math.max(0, dangerTimer - 2);
+      }
+
+      // Out of drops check
+      if (!gameWon && !gameOver && currentLevel.maxDrops !== Infinity && dropsUsed >= currentLevel.maxDrops && dropCooldown <= 0) {
+        dangerTimer++;
+        if (dangerTimer > 120) {
+          gameOver = true;
+          showModal(false);
+        }
+      }
+
+      // Particles
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.035;
+      });
+      particles = particles.filter(p => p.life > 0);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, currentLevel.width, currentLevel.height);
+
+      // Danger Line
+      ctx.save();
+      ctx.setLineDash([8, 6]);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = dangerTimer > 20 ? '#f43f5e' : 'rgba(192, 132, 252, 0.7)';
+      ctx.beginPath();
+      ctx.moveTo(0, DANGER_Y);
+      ctx.lineTo(currentLevel.width, DANGER_Y);
+      ctx.stroke();
+      ctx.restore();
+
+      // Aim guide & Pending Ball
+      if (!gameOver && !gameWon && dropCooldown <= 0) {
+        const spec = ITEMS[currentBallLevel - 1];
+        const clampedX = Math.max(spec.radius + 4, Math.min(currentLevel.width - spec.radius - 4, aimX));
+
+        ctx.save();
+        ctx.setLineDash([4, 6]);
+        ctx.strokeStyle = 'rgba(168, 85, 247, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(clampedX, DROP_Y);
+        ctx.lineTo(clampedX, currentLevel.height);
+        ctx.stroke();
+        ctx.restore();
+
+        drawBall({ x: clampedX, y: DROP_Y, radius: spec.radius, level: currentBallLevel });
+      }
+
+      // Obstacles (Lv 4)
+      for (const obs of currentLevel.obstacles) {
+        const ox = obs.xRatio * currentLevel.width;
+        const oy = obs.yRatio * currentLevel.height;
+        ctx.beginPath();
+        ctx.arc(ox, oy, obs.radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#a1a1aa';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#52525b';
+        ctx.stroke();
+        ctx.font = '18px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🪨', ox, oy + 1);
+      }
+
+      // Balls
+      balls.forEach(drawBall);
+
+      // Particles
+      particles.forEach(p => {
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    function drawBall(b) {
+      const spec = ITEMS[b.level - 1];
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+      ctx.fillStyle = spec.color;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = spec.stroke;
+      ctx.stroke();
+
+      ctx.font = `${Math.floor(b.radius * 1.15)}px "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(spec.emoji, b.x, b.y + 2);
+    }
+
+    function loop() {
+      if (!gameOver && !gameWon) {
+        updatePhysics();
+      }
+      draw();
+      animId = requestAnimationFrame(loop);
+    }
+
+    // UI Controls
+    document.getElementById('soundBtn').onclick = () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+    };
+
+    document.getElementById('restartBtn').onclick = () => startLevel(currentLevelIdx);
+
+    document.getElementById('menuBtn').onclick = () => {
+      const grid = document.getElementById('levelGrid');
+      grid.innerHTML = '';
+      LEVELS.forEach((lv, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'lv-btn' + (i === currentLevelIdx ? ' active' : '');
+        btn.textContent = lv.name;
+        btn.onclick = () => startLevel(i);
+        grid.appendChild(btn);
+      });
+      document.getElementById('levelModal').classList.add('active');
+    };
+
+    document.getElementById('closeLevelBtn').onclick = () => {
+      document.getElementById('levelModal').classList.remove('active');
+    };
+
+    // Start
+    startLevel(0);
+  </script>
+</body>
+</html>
