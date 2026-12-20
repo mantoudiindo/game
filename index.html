@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>2027 招財小羊過馬路｜10關大挑戰</title>
+  <title>2027 招財小羊過馬路｜10關精緻版</title>
 
   <!-- Google Analytics 4 (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-71EX1N4998"></script>
@@ -23,6 +23,7 @@
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
+      touch-action: manipulation;
     }
 
     html, body {
@@ -43,8 +44,9 @@
       max-width: 500px;
       margin: 0 auto;
       overflow: hidden;
-      background: #4ade80;
+      background: #86efac;
       box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+      touch-action: none;
     }
 
     canvas {
@@ -76,34 +78,28 @@
     .level-pill {
       background: linear-gradient(135deg, #ec4899, #a855f7);
       color: #fff;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 900;
       padding: 4px 12px;
       border-radius: 99px;
       border: 2.5px solid #fff;
-      box-shadow: 0 3px 0 rgba(88, 28, 135, 0.4);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      box-shadow: 0 3px 0 rgba(88, 28, 135, 0.35);
       width: fit-content;
     }
 
     .score-pill {
       background: rgba(255, 255, 255, 0.94);
-      border: 3px solid #a855f7;
+      border: 3px solid #c084fc;
       border-radius: 18px;
       padding: 5px 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      box-shadow: 0 4px 0 rgba(88, 28, 135, 0.25);
+      box-shadow: 0 4px 0 rgba(88, 28, 135, 0.2);
     }
 
     .progress-text {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 900;
       color: #581c87;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .bonus-text {
@@ -117,19 +113,19 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 8px;
+      gap: 7px;
       pointer-events: auto;
     }
 
     .revive-badge {
       background: linear-gradient(135deg, #f97316, #fb923c);
       color: #fff;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 900;
       padding: 4px 10px;
       border-radius: 99px;
       border: 2px solid #fff;
-      box-shadow: 0 3px 0 rgba(194, 65, 12, 0.4);
+      box-shadow: 0 3px 0 rgba(194, 65, 12, 0.35);
     }
 
     .revive-badge.used {
@@ -138,34 +134,34 @@
     }
 
     .sound-btn {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 3px solid #fff;
       background: linear-gradient(135deg, #a855f7, #ec4899);
       color: #fff;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 0 rgba(76, 29, 149, 0.4);
+      box-shadow: 0 4px 0 rgba(76, 29, 149, 0.35);
     }
 
     .sound-btn:active {
       transform: translateY(2px);
-      box-shadow: 0 2px 0 rgba(76, 29, 149, 0.4);
+      box-shadow: 0 2px 0 rgba(76, 29, 149, 0.35);
     }
 
-    /* 手機底部方向鍵 */
+    /* 手機方向鍵 */
     .dpad {
       position: absolute;
-      bottom: max(18px, env(safe-area-inset-bottom));
+      bottom: max(16px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       display: grid;
       grid-template-columns: repeat(3, 66px);
-      grid-template-rows: repeat(2, 56px);
+      grid-template-rows: repeat(2, 54px);
       gap: 8px;
       z-index: 10;
       opacity: 0.9;
@@ -174,28 +170,28 @@
     .dpad-btn {
       border: 3px solid rgba(255, 255, 255, 0.95);
       border-radius: 18px;
-      background: linear-gradient(180deg, rgba(168, 85, 247, 0.92), rgba(126, 34, 206, 0.92));
+      background: linear-gradient(180deg, rgba(192, 132, 252, 0.92), rgba(147, 51, 234, 0.92));
       color: #fff;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 900;
-      box-shadow: 0 5px 0 rgba(76, 29, 149, 0.55);
+      box-shadow: 0 5px 0 rgba(88, 28, 135, 0.5);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.06s, box-shadow 0.06s;
+      touch-action: manipulation;
     }
 
     .dpad-btn:active {
       transform: translateY(4px);
-      box-shadow: 0 1px 0 rgba(76, 29, 149, 0.55);
+      box-shadow: 0 1px 0 rgba(88, 28, 135, 0.5);
     }
 
     .dpad-up {
       grid-column: 2;
       grid-row: 1;
       background: linear-gradient(180deg, rgba(244, 114, 182, 0.95), rgba(219, 39, 119, 0.95));
-      box-shadow: 0 5px 0 rgba(157, 23, 77, 0.55);
+      box-shadow: 0 5px 0 rgba(157, 23, 77, 0.5);
     }
     .dpad-left { grid-column: 1; grid-row: 2; }
     .dpad-down { grid-column: 2; grid-row: 2; }
@@ -205,7 +201,7 @@
     .floating-text {
       position: absolute;
       font-weight: 900;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       pointer-events: none;
       z-index: 15;
       text-shadow: 0 2px 0 #fff, 0 -1px 0 #fff, 1px 0 0 #fff, -1px 0 0 #fff;
@@ -213,15 +209,15 @@
     }
 
     @keyframes floatUp {
-      0% { transform: translate(-50%, 0) scale(0.8); opacity: 1; }
-      100% { transform: translate(-50%, -44px) scale(1.2); opacity: 0; }
+      0% { transform: translate(-50%, 0) scale(0.85); opacity: 1; }
+      100% { transform: translate(-50%, -44px) scale(1.18); opacity: 0; }
     }
 
     /* 視窗 Overlay */
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(46, 16, 101, 0.62);
+      background: rgba(46, 16, 101, 0.58);
       backdrop-filter: blur(5px);
       display: flex;
       justify-content: center;
@@ -242,7 +238,7 @@
       border-radius: 28px;
       padding: 24px 20px;
       text-align: center;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
       animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
@@ -251,25 +247,9 @@
       100% { transform: scale(1); opacity: 1; }
     }
 
-    .card-emoji {
-      font-size: 3.6rem;
-      line-height: 1.1;
-      margin-bottom: 6px;
-    }
-
-    .card-title {
-      margin: 0 0 6px;
-      font-size: 1.48rem;
-      font-weight: 900;
-      color: #581c87;
-    }
-
-    .card-desc {
-      margin: 0 0 14px;
-      font-size: 0.9rem;
-      color: #7e22ce;
-      line-height: 1.5;
-    }
+    .card-emoji { font-size: 3.5rem; line-height: 1.1; margin-bottom: 6px; }
+    .card-title { margin: 0 0 6px; font-size: 1.45rem; font-weight: 900; color: #581c87; }
+    .card-desc { margin: 0 0 14px; font-size: 0.9rem; color: #7e22ce; line-height: 1.5; }
 
     .stat-row {
       display: grid;
@@ -285,17 +265,8 @@
       padding: 8px;
     }
 
-    .stat-item .label {
-      font-size: 0.72rem;
-      color: #9333ea;
-      font-weight: 700;
-    }
-
-    .stat-item .val {
-      font-size: 1.38rem;
-      font-weight: 900;
-      color: #4c1d95;
-    }
+    .stat-item .label { font-size: 0.72rem; color: #9333ea; font-weight: 700; }
+    .stat-item .val { font-size: 1.38rem; font-weight: 900; color: #4c1d95; }
 
     .btn {
       width: 100%;
@@ -312,59 +283,33 @@
       justify-content: center;
       gap: 6px;
       margin-top: 8px;
-      transition: transform 0.08s;
     }
 
-    .btn:active {
-      transform: scale(0.96);
-    }
-
-    .btn-play {
-      background: linear-gradient(135deg, #ec4899, #a855f7);
-      color: #fff;
-      box-shadow: 0 5px 0 #7e22ce;
-    }
-
-    .btn-shopee {
-      background: linear-gradient(135deg, #f97316, #fb923c);
-      color: #fff;
-      box-shadow: 0 5px 0 #c2410c;
-    }
-
-    .btn-soft {
-      background: #f3e8ff;
-      color: #7e22ce;
-      border: 2px solid #d8b4fe;
-      box-shadow: none;
-    }
-
-    .tip {
-      margin-top: 10px;
-      font-size: 0.75rem;
-      color: #9333ea;
-    }
+    .btn:active { transform: scale(0.96); }
+    .btn-play { background: linear-gradient(135deg, #ec4899, #a855f7); color: #fff; box-shadow: 0 5px 0 #7e22ce; }
+    .btn-shopee { background: linear-gradient(135deg, #f97316, #fb923c); color: #fff; box-shadow: 0 5px 0 #c2410c; }
+    .btn-soft { background: #f3e8ff; color: #7e22ce; border: 2px solid #d8b4fe; }
+    .tip { margin-top: 10px; font-size: 0.75rem; color: #9333ea; }
   </style>
 </head>
 <body>
   <div id="gameWrapper">
     <canvas id="gameCanvas"></canvas>
 
-    <!-- HUD -->
     <div class="hud-top">
       <div class="hud-left">
         <div class="level-pill" id="levelPill">第 1 / 10 關</div>
         <div class="score-pill">
           <div class="progress-text" id="progressEl">終點 0 / 16 步</div>
-          <div class="bonus-text" id="bonusEl">分數 0 ｜ 🧧 0 ｜ 🪙 0</div>
+          <div class="bonus-text" id="bonusEl">總分 0 ｜ 🧧 0 ｜ 🪙 0</div>
         </div>
       </div>
       <div class="hud-right">
         <div class="revive-badge" id="reviveBadge">❤️ 復活可用</div>
-        <button class="sound-btn" id="soundBtn" title="音效開關">🔊</button>
+        <button class="sound-btn" id="soundBtn" title="音樂與音效開關">🔊</button>
       </div>
     </div>
 
-    <!-- 手機方向鍵 -->
     <div class="dpad" id="dpad">
       <button class="dpad-btn dpad-up" data-dir="up" aria-label="上">▲</button>
       <button class="dpad-btn dpad-left" data-dir="left" aria-label="左">◀</button>
@@ -372,66 +317,45 @@
       <button class="dpad-btn dpad-right" data-dir="right" aria-label="右">▶</button>
     </div>
 
-    <!-- 開始畫面 -->
     <div class="overlay" id="startOverlay">
       <div class="card">
         <div class="card-emoji">🐑🏮</div>
         <h1 class="card-title">2027 招財小羊過馬路</h1>
-        <p class="card-desc">共 <b>10 關</b> 終極挑戰！抵達貼春聯的終點門框即可過關～每關有 <b>1 次復活機會</b>，第二次失敗將退回第 1 關！</p>
+        <p class="card-desc">共 <b>10 關</b> 精緻挑戰！途中設有<b>安全草地休息區</b>，車隊不重疊更公平～每關可復活 <b>1 次</b>，第二次失敗退回第 1 關！</p>
         <button class="btn btn-play" id="startBtn">開始挑戰第 1 關！</button>
-        <div class="tip">點下方方向鍵 或 直接滑動螢幕都能玩</div>
+        <div class="tip">點選開始即自動播放可愛輕音樂（記得關靜音）</div>
       </div>
     </div>
 
-    <!-- 過關畫面 -->
     <div class="overlay hidden" id="winOverlay">
       <div class="card">
         <div class="card-emoji" id="winEmoji">🎉</div>
         <h2 class="card-title" id="winTitle">第 1 關 過關！</h2>
         <p class="card-desc" id="winDesc">太強了！小羊順利通過春聯門框啦！</p>
         <div class="stat-row">
-          <div class="stat-item">
-            <div class="label">目前總分</div>
-            <div class="val" id="winScore">0</div>
-          </div>
-          <div class="stat-item">
-            <div class="label">下一關目標</div>
-            <div class="val" id="winNext">20 步</div>
-          </div>
+          <div class="stat-item"><div class="label">目前總分</div><div class="val" id="winScore">0</div></div>
+          <div class="stat-item"><div class="label">下一關目標</div><div class="val" id="winNext">18 步</div></div>
         </div>
-        <a href="https://s.shopee.tw/3g6AWlnemq" target="_blank" rel="noopener noreferrer" class="btn btn-shopee" id="winShopeeBtn">
-          🧧 逛逛 2027 羊年招財春聯
-        </a>
+        <a href="https://s.shopee.tw/3g6AWlnemq" target="_blank" rel="noopener noreferrer" class="btn btn-shopee">🧧 逛逛 2027 羊年招財春聯</a>
         <button class="btn btn-play" id="nextLevelBtn">前進下一關 →</button>
       </div>
     </div>
 
-    <!-- 失敗 / 復活畫面 -->
     <div class="overlay hidden" id="failOverlay">
       <div class="card">
         <div class="card-emoji" id="failEmoji">🚗💥</div>
         <h2 class="card-title" id="failTitle">差一點就過關了！</h2>
-        <p class="card-desc" id="failDesc">點擊下方連結去蝦皮逛春聯，馬上幫小羊<b>原地復活一次</b>（附 2 秒無敵保護）！</p>
+        <p class="card-desc" id="failDesc">點擊下方連結去蝦皮逛春聯，馬上幫小羊<b>原地復活一次</b>（附 2.5 秒無敵保護）！</p>
         <div class="stat-row">
-          <div class="stat-item">
-            <div class="label">卡在關卡</div>
-            <div class="val" id="failLevel">第 1 關</div>
-          </div>
-          <div class="stat-item">
-            <div class="label">總分紀錄</div>
-            <div class="val" id="failScore">0</div>
-          </div>
+          <div class="stat-item"><div class="label">卡在關卡</div><div class="val" id="failLevel">第 1 關</div></div>
+          <div class="stat-item"><div class="label">總分紀錄</div><div class="val" id="failScore">0</div></div>
         </div>
         <div id="reviveBtnGroup">
-          <a href="https://s.shopee.tw/3g6AWlnemq" target="_blank" rel="noopener noreferrer" class="btn btn-shopee" id="reviveLinkBtn">
-            🧧 點蝦皮逛春聯・原地復活！
-          </a>
+          <a href="https://s.shopee.tw/3g6AWlnemq" target="_blank" rel="noopener noreferrer" class="btn btn-shopee" id="reviveLinkBtn">🧧 點蝦皮逛春聯・原地復活！</a>
           <button class="btn btn-soft" id="giveUpBtn">不復活，直接從第 1 關重來</button>
         </div>
         <div id="restartOnlyGroup" style="display:none;">
-          <a href="https://s.shopee.tw/3g6AWlnemq" target="_blank" rel="noopener noreferrer" class="btn btn-shopee">
-            🧧 買張 2027 春聯擋擋煞
-          </a>
+          <a href="https://s.shopee.tw/3g6AWlnemq" target="_blank" rel="noopener noreferrer" class="btn btn-shopee">🧧 買張 2027 春聯擋擋煞</a>
           <button class="btn btn-play" id="hardRestartBtn">從第 1 關重頭挑戰</button>
         </div>
       </div>
@@ -439,23 +363,25 @@
   </div>
 
   <script>
-    const SHOPEE_URL = 'https://s.shopee.tw/3g6AWlnemq';
+    // 防止 iPhone 雙擊放大畫面
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', e => {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 320) e.preventDefault();
+      lastTouchEnd = now;
+    }, { passive: false });
+    document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
+
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
     const wrapper = document.getElementById('gameWrapper');
 
-    // GA4 事件輔助函式
     function trackEvent(name, params = {}) {
-      if (typeof gtag === 'function') {
-        gtag('event', name, params);
-      }
+      if (typeof gtag === 'function') gtag('event', name, params);
     }
 
     const COLS = 9;
-    let TILE = 52;
-    let W = 0;
-    let H = 0;
-
+    let TILE = 52, W = 0, H = 0;
     function resize() {
       W = wrapper.clientWidth;
       H = wrapper.clientHeight;
@@ -468,50 +394,58 @@
     window.addEventListener('resize', resize);
     resize();
 
-    // 10 關主題配色與中等難度設定
+    // 柔和馬卡龍／粉彩 2.5D 主題
     const THEMES = {
-      day: { grassA: '#86efac', grassB: '#4ade80', roadA: '#334155', roadB: '#475569', waterA: '#0ea5e9', waterB: '#0284c7', line: '#fde047', tree: 'green' },
-      sakura: { grassA: '#fbcfe8', grassB: '#f9a8d4', roadA: '#3b0764', roadB: '#581c87', waterA: '#38bdf8', waterB: '#0ea5e9', line: '#fef08a', tree: 'sakura' },
-      sunset: { grassA: '#fde68a', grassB: '#fcd34d', roadA: '#451a03', roadB: '#78350f', waterA: '#0891b2', waterB: '#0e7490', line: '#fef9c3', tree: 'lavender' },
-      night: { grassA: '#6366f1', grassB: '#4f46e5', roadA: '#1e1b4b', roadB: '#312e81', waterA: '#0369a1', waterB: '#0c4a6e', line: '#f472b6', tree: 'lavender' },
-      gold: { grassA: '#fef08a', grassB: '#facc15', roadA: '#4c1d95', roadB: '#5b21b6', waterA: '#06b6d4', waterB: '#0891b2', line: '#ffffff', tree: 'sakura' }
+      day: { grassA: '#b8f2b6', grassB: '#9ee89b', roadA: '#475569', roadB: '#3b4759', waterA: '#7dd3fc', waterB: '#38bdf8', line: '#fef08a', tree: 'green' },
+      sakura: { grassA: '#fce7f3', grassB: '#fbcfe8', roadA: '#4c1d95', roadB: '#3b0764', waterA: '#93c5fd', waterB: '#60a5fa', line: '#fef9c3', tree: 'sakura' },
+      sunset: { grassA: '#fef3c7', grassB: '#fde68a', roadA: '#57534e', roadB: '#44403c', waterA: '#67e8f9', waterB: '#22d3ee', line: '#fef08a', tree: 'lavender' },
+      night: { grassA: '#c7d2fe', grassB: '#a5b4fc', roadA: '#312e81', roadB: '#1e1b4b', waterA: '#38bdf8', waterB: '#0284c7', line: '#f9a8d4', tree: 'lavender' },
+      gold: { grassA: '#fef9c3', grassB: '#fef08a', roadA: '#581c87', roadB: '#4c1d95', waterA: '#67e8f9', waterB: '#06b6d4', line: '#ffffff', tree: 'sakura' }
     };
 
     const LEVELS = [
-      { id: 1, name: '白天暖身草原', steps: 16, speedMul: 0.90, waterChance: 0.22, logMin: 2.7, theme: THEMES.day },
-      { id: 2, name: '微風小鎮公路', steps: 18, speedMul: 0.98, waterChance: 0.25, logMin: 2.6, theme: THEMES.day },
-      { id: 3, name: '粉紫櫻花大道', steps: 20, speedMul: 1.06, waterChance: 0.28, logMin: 2.5, theme: THEMES.sakura },
-      { id: 4, name: '浪漫落櫻河畔', steps: 22, speedMul: 1.12, waterChance: 0.34, logMin: 2.4, theme: THEMES.sakura },
-      { id: 5, name: '暖橘夕陽公路', steps: 24, speedMul: 1.20, waterChance: 0.30, logMin: 2.35, theme: THEMES.sunset },
-      { id: 6, name: '黃昏車水馬龍', steps: 26, speedMul: 1.28, waterChance: 0.32, logMin: 2.25, theme: THEMES.sunset },
-      { id: 7, name: '星空夜市街口', steps: 28, speedMul: 1.35, waterChance: 0.34, logMin: 2.2, theme: THEMES.night },
-      { id: 8, name: '霓虹湍急水岸', steps: 30, speedMul: 1.42, waterChance: 0.38, logMin: 2.1, theme: THEMES.night },
-      { id: 9, name: '招財衝刺大道', steps: 32, speedMul: 1.50, waterChance: 0.36, logMin: 2.05, theme: THEMES.gold },
-      { id: 10, name: '2027 招財金門', steps: 35, speedMul: 1.58, waterChance: 0.38, logMin: 2.0, theme: THEMES.gold }
+      { id: 1, name: '暖身粉彩草原', steps: 16, speedMul: 0.85, theme: THEMES.day },
+      { id: 2, name: '微風小鎮公路', steps: 19, speedMul: 0.94, theme: THEMES.day },
+      { id: 3, name: '粉紫櫻花大道', steps: 22, speedMul: 1.02, theme: THEMES.sakura },
+      { id: 4, name: '浪漫落櫻河畔', steps: 24, speedMul: 1.08, theme: THEMES.sakura },
+      { id: 5, name: '暖橘夕陽公路', steps: 26, speedMul: 1.15, theme: THEMES.sunset },
+      { id: 6, name: '黃昏車水馬龍', steps: 28, speedMul: 1.22, theme: THEMES.sunset },
+      { id: 7, name: '星空夜市街口', steps: 30, speedMul: 1.28, theme: THEMES.night },
+      { id: 8, name: '霓虹湍急水岸', steps: 32, speedMul: 1.35, theme: THEMES.night },
+      { id: 9, name: '招財衝刺大道', steps: 35, speedMul: 1.42, theme: THEMES.gold },
+      { id: 10, name: '2027 招財金門', steps: 38, speedMul: 1.50, theme: THEMES.gold }
     ];
 
-    const CAR_COLORS = [
-      { body: '#f43f5e', top: '#ffe4e6', trim: '#be123c', w: 1.35 },
-      { body: '#f59e0b', top: '#fef3c7', trim: '#b45309', w: 1.8 },
-      { body: '#06b6d4', top: '#cffafe', trim: '#0e7490', w: 2.05 },
-      { body: '#a855f7', top: '#f3e8ff', trim: '#6b21a8', w: 1.65 },
-      { body: '#10b981', top: '#d1fae5', trim: '#047857', w: 1.85 },
-      { body: '#ec4899', top: '#fce7f3', trim: '#9d174d', w: 1.4 },
-      { body: '#3b82f6', top: '#dbeafe', trim: '#1d4ed8', w: 1.45 }
+    const CAR_STYLES = [
+      { body: '#fb7185', roof: '#fff1f2', side: '#e11d48', w: 1.35 },
+      { body: '#fbbf24', roof: '#fffbeb', side: '#d97706', w: 1.65 },
+      { body: '#38bdf8', roof: '#f0f9ff', side: '#0284c7', w: 1.75 },
+      { body: '#c084fc', roof: '#faf5ff', side: '#9333ea', w: 1.5 },
+      { body: '#34d399', roof: '#ecfdf5', side: '#059669', w: 1.65 },
+      { body: '#f472b6', roof: '#fdf2f8', side: '#db2777', w: 1.4 }
     ];
 
-    const FLOWER_COLORS = ['#fef08a', '#f472b6', '#ffffff', '#c084fc', '#fb923c'];
-
-    // 音效系統
+    // ========== 原創無版權可愛輕音樂 (Web Audio API 即時合成) ==========
     let soundOn = true;
     let audioCtx = null;
+    let bgmTimer = null;
+    let bgmNoteIdx = 0;
+
+    // 輕快可愛的 C 大調八音盒旋律（完全原創無版權）
+    const MELODY = [
+      523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 0,
+      698.46, 659.25, 587.33, 523.25, 587.33, 659.25, 783.99, 0,
+      523.25, 659.25, 783.99, 1046.50, 880.00, 783.99, 659.25, 0,
+      587.33, 698.46, 659.25, 587.33, 523.25, 0, 523.25, 0
+    ];
+
     function ensureAudio() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
     }
-    function playTone(freq, endFreq, dur, type = 'triangle', vol = 0.13, delay = 0) {
-      if (!soundOn) return;
-      ensureAudio();
+
+    function playNote(freq, endFreq, dur, type = 'triangle', vol = 0.28, delay = 0) {
+      if (!soundOn || !audioCtx) return;
       const o = audioCtx.createOscillator();
       const g = audioCtx.createGain();
       o.type = type;
@@ -519,26 +453,45 @@
       g.connect(audioCtx.destination);
       const t = audioCtx.currentTime + delay;
       o.frequency.setValueAtTime(freq, t);
-      o.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), t + dur);
+      if (endFreq !== freq) o.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), t + dur);
       g.gain.setValueAtTime(vol, t);
       g.gain.exponentialRampToValueAtTime(0.001, t + dur);
       o.start(t);
       o.stop(t + dur + 0.02);
     }
-    function sfxHop() { playTone(320, 620, 0.085, 'triangle', 0.12); }
-    function sfxBump() { playTone(160, 95, 0.07, 'square', 0.07); }
-    function sfxCoin() { playTone(880, 1174, 0.08, 'sine', 0.12, 0); playTone(1318, 1760, 0.14, 'sine', 0.13, 0.06); }
-    function sfxRed() { playTone(659, 880, 0.08, 'triangle', 0.13, 0); playTone(987, 1318, 0.14, 'triangle', 0.13, 0.06); }
-    function sfxCrash() { playTone(220, 55, 0.28, 'sawtooth', 0.16, 0); }
-    function sfxSplash() { playTone(420, 120, 0.18, 'sine', 0.15, 0); playTone(260, 90, 0.22, 'triangle', 0.12, 0.05); }
-    function sfxWin() {
-      [523, 659, 784, 1046].forEach((f, i) => playTone(f, f * 1.02, 0.16, 'triangle', 0.14, i * 0.09));
+
+    function startBGM() {
+      if (bgmTimer || !soundOn) return;
+      ensureAudio();
+      bgmTimer = setInterval(() => {
+        if (!soundOn || !audioCtx || audioCtx.state !== 'running') return;
+        const f = MELODY[bgmNoteIdx % MELODY.length];
+        bgmNoteIdx++;
+        if (f > 0) {
+          // 柔和的八音盒音色
+          playNote(f, f, 0.24, 'sine', 0.085);
+          playNote(f * 2, f * 2, 0.14, 'triangle', 0.025);
+        }
+      }, 240);
     }
 
+    function stopBGM() {
+      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+    }
+
+    function sfxHop() { playNote(330, 620, 0.09, 'triangle', 0.26); }
+    function sfxBump() { playNote(170, 95, 0.08, 'square', 0.12); }
+    function sfxCoin() { playNote(880, 1174, 0.09, 'sine', 0.26, 0); playNote(1318, 1760, 0.16, 'sine', 0.28, 0.06); }
+    function sfxRed() { playNote(659, 880, 0.09, 'triangle', 0.26, 0); playNote(987, 1318, 0.16, 'triangle', 0.28, 0.06); }
+    function sfxCrash() { playNote(220, 55, 0.3, 'sawtooth', 0.3); }
+    function sfxSplash() { playNote(420, 110, 0.22, 'sine', 0.28); }
+    function sfxWin() { [523, 659, 784, 1046].forEach((f, i) => playNote(f, f * 1.02, 0.18, 'triangle', 0.26, i * 0.09)); }
+
     document.getElementById('soundBtn').onclick = () => {
+      ensureAudio();
       soundOn = !soundOn;
       document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
-      if (soundOn) sfxHop();
+      if (soundOn) { startBGM(); sfxHop(); } else { stopBGM(); }
     };
 
     function showFloatText(text, x, y, color) {
@@ -558,19 +511,11 @@
     let lanes = [];
     let particles = [];
     let player = { col: 4, row: 0, x: 4, y: 0, startX: 4, startY: 0, targetX: 4, targetY: 0, hop: 0, hopping: false };
-    let cameraY = 0;
-    let maxRow = 0;
-    let totalScore = 0;
-    let redPackets = 0;
-    let coins = 0;
-    let reviveUsedInLevel = false;
-    let invincibleTimer = 0;
-    let playing = false;
-    let dead = false;
-    let won = false;
-    let lastTime = 0;
-    let animTime = 0;
+    let cameraY = 0, maxRow = 0, totalScore = 0, redPackets = 0, coins = 0;
+    let reviveUsedInLevel = false, invincibleTimer = 0;
+    let playing = false, dead = false, won = false, lastTime = 0, animTime = 0;
 
+    // 關卡生成：保證「每過 2~3 條難關就插入 1 條安全休息草地」且「車子等距不重疊」
     function buildLevel(idx) {
       currentLevelIdx = idx;
       levelCfg = LEVELS[idx];
@@ -578,99 +523,94 @@
       particles = [];
       reviveUsedInLevel = false;
       invincibleTimer = 0;
-      dead = false;
-      won = false;
-      playing = true;
-      maxRow = 0;
-      cameraY = 0;
-
+      dead = false; won = false; playing = true;
+      maxRow = 0; cameraY = 0;
       player = { col: 4, row: 0, x: 4, y: 0, startX: 4, startY: 0, targetX: 4, targetY: 0, hop: 0, hopping: false };
 
-      for (let r = 0; r <= levelCfg.steps + 10; r++) {
-        lanes.push(createLane(r));
+      let r = 0;
+      // 起點 2 格安全草地
+      lanes.push(makeGrassLane(r++, false));
+      lanes.push(makeGrassLane(r++, true));
+
+      while (r < levelCfg.steps) {
+        // 一組挑戰段落：2~3 條馬路或河流
+        const groupLen = Math.min(levelCfg.steps - r, Math.random() < 0.5 ? 2 : 3);
+        const groupType = Math.random() < 0.65 ? 'road' : 'water';
+
+        for (let i = 0; i < groupLen; i++) {
+          if (groupType === 'road') lanes.push(makeRoadLane(r++));
+          else lanes.push(makeWaterLane(r++));
+        }
+
+        // 每組挑戰結束，強制給 1 條安全休息草地！
+        if (r < levelCfg.steps) {
+          lanes.push(makeGrassLane(r++, true));
+        }
       }
+
+      // 終點春聯門框
+      lanes.push({ row: levelCfg.steps, type: 'finish', obstacles: [], flowers: [], items: [], cars: [], logs: [] });
+      // 終點後方背景草地
+      for (let k = 1; k <= 8; k++) lanes.push(makeGrassLane(levelCfg.steps + k, false));
 
       updateHUD();
       document.getElementById('startOverlay').classList.add('hidden');
       document.getElementById('winOverlay').classList.add('hidden');
       document.getElementById('failOverlay').classList.add('hidden');
-      sfxHop();
     }
 
-    function createLane(row) {
-      const lane = {
-        row,
-        type: 'grass',
-        obstacles: [],
-        flowers: [],
-        items: [],
-        cars: [],
-        logs: [],
-        dir: Math.random() < 0.5 ? 1 : -1,
-        speed: 1.5
-      };
-
-      // 起點與終點線（貼春聯的門框）
-      if (row <= 1 || row >= levelCfg.steps) {
-        lane.type = row === levelCfg.steps ? 'finish' : 'grass';
-        for (let i = 0; i < 4; i++) {
-          lane.flowers.push({ x: Math.random() * COLS, yOff: (Math.random() - 0.5) * 0.55, c: FLOWER_COLORS[Math.floor(Math.random() * FLOWER_COLORS.length)] });
-        }
-        return lane;
+    function makeGrassLane(row, allowItem) {
+      const lane = { row, type: 'grass', obstacles: [], flowers: [], items: [], cars: [], logs: [] };
+      const flowerColors = ['#fef08a', '#f472b6', '#ffffff', '#c084fc'];
+      for (let i = 0; i < 5; i++) {
+        lane.flowers.push({ x: Math.random() * COLS, yOff: (Math.random() - 0.5) * 0.55, c: flowerColors[i % flowerColors.length] });
       }
-
-      const prev = lanes[row - 1];
-      const r = Math.random();
-      if (prev && prev.type === 'water' && r < 0.35) lane.type = 'water';
-      else if (prev && prev.type === 'road' && r < 0.52) lane.type = 'road';
-      else {
-        if (r < 0.28) lane.type = 'grass';
-        else if (r < 1 - levelCfg.waterChance) lane.type = 'road';
-        else lane.type = 'water';
+      // 休息草地只在左右兩側偶爾放樹，中間保證寬敞可安全站立休息！
+      if (row > 1 && row < levelCfg.steps && Math.random() < 0.65) {
+        const edgeCol = Math.random() < 0.5 ? 0 : COLS - 1;
+        lane.obstacles.push({ col: edgeCol, kind: levelCfg.theme.tree });
       }
-
-      if (lane.type === 'grass') {
-        for (let i = 0; i < 4; i++) {
-          lane.flowers.push({ x: Math.random() * COLS, yOff: (Math.random() - 0.5) * 0.55, c: FLOWER_COLORS[Math.floor(Math.random() * FLOWER_COLORS.length)] });
-        }
-        const treeCount = Math.random() < 0.55 ? 2 : 1;
-        const usedCols = new Set();
-        for (let i = 0; i < treeCount; i++) {
-          let c = Math.floor(Math.random() * COLS);
-          if (row === 2 && c === 4) c = 2;
-          if (!usedCols.has(c)) {
-            usedCols.add(c);
-            lane.obstacles.push({ col: c, kind: levelCfg.theme.tree });
-          }
-        }
-        if (Math.random() < 0.4) {
-          const c = Math.floor(Math.random() * COLS);
-          if (!usedCols.has(c)) {
-            lane.items.push({ col: c, kind: Math.random() < 0.45 ? 'red' : 'coin', collected: false });
-          }
-        }
-      } else if (lane.type === 'road') {
-        lane.speed = (1.55 + Math.random() * 1.15) * levelCfg.speedMul;
-        const numCars = Math.random() < 0.38 ? 3 : 2;
-        const spacing = COLS / numCars;
-        for (let i = 0; i < numCars; i++) {
-          const p = CAR_COLORS[Math.floor(Math.random() * CAR_COLORS.length)];
-          lane.cars.push({ x: i * spacing + Math.random() * 0.65, w: p.w, color: p.body, top: p.top, trim: p.trim });
-        }
-        if (Math.random() < 0.24) {
-          lane.items.push({ col: Math.floor(Math.random() * COLS), kind: 'coin', collected: false });
-        }
-      } else if (lane.type === 'water') {
-        lane.speed = (1.05 + Math.random() * 0.65) * levelCfg.speedMul;
-        const logW = levelCfg.logMin + Math.random() * 0.4;
-        const numLogs = 2;
-        const spacing = COLS / numLogs;
-        for (let i = 0; i < numLogs; i++) {
-          lane.logs.push({ x: i * spacing + Math.random() * 0.5, w: logW });
-        }
+      if (allowItem && Math.random() < 0.45) {
+        const c = 1 + Math.floor(Math.random() * (COLS - 2));
+        lane.items.push({ col: c, kind: Math.random() < 0.48 ? 'red' : 'coin', collected: false });
       }
-
       return lane;
+    }
+
+    function makeRoadLane(row) {
+      const dir = row % 2 === 0 ? 1 : -1;
+      const speed = (1.35 + Math.random() * 0.75) * levelCfg.speedMul;
+      // 固定等距分配車子，絕對不會重疊！
+      const numCars = 2;
+      const wrapW = COLS + 4; // 總循環寬度，保留充足空隙
+      const spacing = wrapW / numCars;
+      const cars = [];
+      for (let i = 0; i < numCars; i++) {
+        const s = CAR_STYLES[Math.floor(Math.random() * CAR_STYLES.length)];
+        cars.push({
+          x: i * spacing - 1.5,
+          w: s.w,
+          body: s.body,
+          roof: s.roof,
+          side: s.side
+        });
+      }
+      const items = Math.random() < 0.25 ? [{ col: 1 + Math.floor(Math.random() * (COLS - 2)), kind: 'coin', collected: false }] : [];
+      return { row, type: 'road', dir, speed, wrapW, cars, logs: [], obstacles: [], flowers: [], items };
+    }
+
+    function makeWaterLane(row) {
+      const dir = row % 2 === 0 ? 1 : -1;
+      const speed = (1.05 + Math.random() * 0.45) * levelCfg.speedMul;
+      const numLogs = 2;
+      const wrapW = COLS + 3.5;
+      const spacing = wrapW / numLogs;
+      const logW = Math.max(2.2, 2.9 - currentLevelIdx * 0.06);
+      const logs = [];
+      for (let i = 0; i < numLogs; i++) {
+        logs.push({ x: i * spacing - 1.0, w: logW });
+      }
+      return { row, type: 'water', dir, speed, wrapW, cars: [], logs, obstacles: [], flowers: [], items: [] };
     }
 
     function updateHUD() {
@@ -678,27 +618,21 @@
       document.getElementById('progressEl').textContent = `終點 ${Math.min(maxRow, levelCfg.steps)} / ${levelCfg.steps} 步`;
       document.getElementById('bonusEl').textContent = `總分 ${totalScore} ｜ 🧧 ${redPackets} ｜ 🪙 ${coins}`;
       const badge = document.getElementById('reviveBadge');
-      if (reviveUsedInLevel) {
-        badge.textContent = '復活已用';
-        badge.classList.add('used');
-      } else {
-        badge.textContent = '❤️ 復活可用';
-        badge.classList.remove('used');
-      }
+      badge.textContent = reviveUsedInLevel ? '復活已用' : '❤️ 復活可用';
+      badge.classList.toggle('used', reviveUsedInLevel);
     }
 
-    function spawnBurst(worldX, worldY, color, count = 16) {
+    function spawnBurst(x, y, color, count = 16) {
       for (let i = 0; i < count; i++) {
         const a = Math.random() * Math.PI * 2;
-        const spd = 1.6 + Math.random() * 4.2;
-        particles.push({ x: worldX, y: worldY, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 2, life: 1, color, size: 4 + Math.random() * 5 });
+        const spd = 1.6 + Math.random() * 4;
+        particles.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 2, life: 1, color, size: 4 + Math.random() * 4 });
       }
     }
 
     function handleWin() {
       if (won) return;
-      won = true;
-      playing = false;
+      won = true; playing = false;
       sfxWin();
       trackEvent('level_clear', { level: levelCfg.id, score: totalScore });
       spawnBurst((player.x + 0.5) * TILE, worldToScreenY(player.y), '#fbbf24', 28);
@@ -707,7 +641,7 @@
       document.getElementById('winEmoji').textContent = isFinal ? '👑🐑' : '🎉';
       document.getElementById('winTitle').textContent = isFinal ? '全 10 關制霸！財神到！' : `第 ${levelCfg.id} 關 過關！`;
       document.getElementById('winDesc').textContent = isFinal
-        ? '太神啦！你破完所有 10 關，2027 羊年一定大發財～快把這畫面截圖丟群組炫耀！'
+        ? '太強了！破完所有 10 關，2027 羊年一定大發財～快截圖丟群組炫耀！'
         : `順利抵達春聯門框！準備好挑戰「${LEVELS[currentLevelIdx + 1].name}」了嗎？`;
       document.getElementById('winScore').textContent = totalScore;
       document.getElementById('winNext').textContent = isFinal ? '全破關！' : `${LEVELS[currentLevelIdx + 1].steps} 步`;
@@ -715,43 +649,29 @@
       const nextBtn = document.getElementById('nextLevelBtn');
       if (isFinal) {
         nextBtn.textContent = '再玩一次（從第 1 關）';
-        nextBtn.onclick = () => {
-          totalScore = 0; redPackets = 0; coins = 0;
-          trackEvent('game_start', { mode: 'replay_after_win' });
-          buildLevel(0);
-        };
+        nextBtn.onclick = () => { totalScore = 0; redPackets = 0; coins = 0; trackEvent('game_start', { mode: 'replay_after_win' }); buildLevel(0); };
       } else {
         nextBtn.textContent = `前進第 ${levelCfg.id + 1} 關 →`;
         nextBtn.onclick = () => buildLevel(currentLevelIdx + 1);
       }
-
-      setTimeout(() => document.getElementById('winOverlay').classList.remove('hidden'), 380);
+      setTimeout(() => document.getElementById('winOverlay').classList.remove('hidden'), 360);
     }
 
     function triggerFail(reason) {
       if (dead || won || invincibleTimer > 0) return;
-      dead = true;
-      playing = false;
-
-      const sx = (player.x + 0.5) * TILE;
-      const sy = worldToScreenY(player.y);
-      if (reason === 'water' || reason === 'edge') {
-        sfxSplash();
-        spawnBurst(sx, sy, '#38bdf8', 22);
-      } else {
-        sfxCrash();
-        spawnBurst(sx, sy, '#f43f5e', 22);
-      }
+      dead = true; playing = false;
+      const sx = (player.x + 0.5) * TILE, sy = worldToScreenY(player.y);
+      if (reason === 'water' || reason === 'edge') { sfxSplash(); spawnBurst(sx, sy, '#38bdf8', 22); }
+      else { sfxCrash(); spawnBurst(sx, sy, '#fb7185', 22); }
 
       trackEvent('game_over', { level: levelCfg.id, reason, revive_used: reviveUsedInLevel });
-
       document.getElementById('failEmoji').textContent = reason === 'water' || reason === 'edge' ? '💦🐑' : '🚗💥';
       document.getElementById('failLevel').textContent = `第 ${levelCfg.id} 關`;
       document.getElementById('failScore').textContent = totalScore;
 
       if (!reviveUsedInLevel) {
         document.getElementById('failTitle').textContent = '哎呀！差一點就過關了！';
-        document.getElementById('failDesc').innerHTML = '點擊下方連結去蝦皮逛春聯，馬上幫小羊<b>原地復活一次</b>（附 2 秒無敵保護）！';
+        document.getElementById('failDesc').innerHTML = '點擊下方連結去蝦皮逛春聯，馬上幫小羊<b>原地復活一次</b>（附 2.5 秒無敵保護）！';
         document.getElementById('reviveBtnGroup').style.display = 'block';
         document.getElementById('restartOnlyGroup').style.display = 'none';
       } else {
@@ -760,26 +680,15 @@
         document.getElementById('reviveBtnGroup').style.display = 'none';
         document.getElementById('restartOnlyGroup').style.display = 'block';
       }
-
-      setTimeout(() => document.getElementById('failOverlay').classList.remove('hidden'), 380);
+      setTimeout(() => document.getElementById('failOverlay').classList.remove('hidden'), 360);
     }
 
     function revivePlayer() {
-      reviveUsedInLevel = true;
-      dead = false;
-      playing = true;
-      invincibleTimer = 2.4;
-
-      // 若掉進水裡，退回一格安全位置或置中
+      reviveUsedInLevel = true; dead = false; playing = true; invincibleTimer = 2.5;
       const lane = lanes[player.row];
-      if (lane && lane.type === 'water') {
-        player.row = Math.max(0, player.row - 1);
-        player.y = player.row;
-      }
+      if (lane && lane.type === 'water') { player.row = Math.max(0, player.row - 1); player.y = player.row; }
       player.x = Math.max(1, Math.min(COLS - 2, Math.round(player.x)));
-      player.col = player.x;
-      player.hopping = false;
-
+      player.col = player.x; player.hopping = false;
       document.getElementById('failOverlay').classList.add('hidden');
       updateHUD();
       showFloatText('✨ 原地復活！', (player.x + 0.5) * TILE, worldToScreenY(player.y) - 24, '#a855f7');
@@ -793,21 +702,22 @@
     }
 
     document.getElementById('startBtn').onclick = () => {
+      ensureAudio();
+      startBGM();
       trackEvent('game_start', { mode: 'initial' });
       buildLevel(0);
+      sfxHop();
     };
-
     document.getElementById('reviveLinkBtn').addEventListener('click', () => {
       trackEvent('revive_click', { level: levelCfg.id });
       setTimeout(revivePlayer, 250);
     });
-
     document.getElementById('giveUpBtn').onclick = hardRestart;
     document.getElementById('hardRestartBtn').onclick = hardRestart;
 
     function tryMove(dir) {
       if (!playing || dead || won || player.hopping) return;
-
+      ensureAudio();
       let dc = 0, dr = 0;
       if (dir === 'up') dr = 1;
       else if (dir === 'right') dc = 1;
@@ -816,32 +726,22 @@
 
       const newRow = player.row + dr;
       const newCol = Math.round(player.x) + dc;
-
-      if (newRow < 0 || newRow > levelCfg.steps) return;
-      if (newCol < 0 || newCol >= COLS) return;
+      if (newRow < 0 || newRow > levelCfg.steps || newCol < 0 || newCol >= COLS) return;
 
       const targetLane = lanes[newRow];
       if (targetLane && targetLane.type === 'grass' && targetLane.obstacles.some(o => o.col === newCol)) {
-        sfxBump();
-        return;
+        sfxBump(); return;
       }
 
-      player.startX = player.x;
-      player.startY = player.y;
-      player.targetX = newCol;
-      player.targetY = newRow;
-      player.hopping = true;
-      player.hop = 0;
+      player.startX = player.x; player.startY = player.y;
+      player.targetX = newCol; player.targetY = newRow;
+      player.hopping = true; player.hop = 0;
       sfxHop();
     }
 
     document.querySelectorAll('.dpad-btn').forEach(btn => {
-      btn.addEventListener('pointerdown', e => {
-        e.preventDefault();
-        tryMove(btn.dataset.dir);
-      });
+      btn.addEventListener('pointerdown', e => { e.preventDefault(); tryMove(btn.dataset.dir); });
     });
-
     window.addEventListener('keydown', e => {
       if (['ArrowUp', 'w', 'W'].includes(e.key)) tryMove('up');
       else if (['ArrowRight', 'd', 'D'].includes(e.key)) tryMove('right');
@@ -852,9 +752,8 @@
     let touchStartX = 0, touchStartY = 0;
     canvas.addEventListener('pointerdown', e => { touchStartX = e.clientX; touchStartY = e.clientY; });
     canvas.addEventListener('pointerup', e => {
-      const dx = e.clientX - touchStartX;
-      const dy = e.clientY - touchStartY;
-      if (Math.hypot(dx, dy) < 20) { tryMove('up'); return; }
+      const dx = e.clientX - touchStartX, dy = e.clientY - touchStartY;
+      if (Math.hypot(dx, dy) < 22) { tryMove('up'); return; }
       if (Math.abs(dx) > Math.abs(dy)) tryMove(dx > 0 ? 'right' : 'left');
       else tryMove(dy < 0 ? 'up' : 'down');
     });
@@ -874,43 +773,33 @@
         if (lane.type === 'road') {
           for (const c of lane.cars) {
             c.x += lane.dir * lane.speed * dt;
-            if (lane.dir > 0 && c.x > COLS + 1.5) c.x = -c.w - 0.8;
-            if (lane.dir < 0 && c.x + c.w < -1.5) c.x = COLS + 0.8;
+            if (lane.dir > 0 && c.x > COLS + 2) c.x -= lane.wrapW;
+            if (lane.dir < 0 && c.x < -2.5) c.x += lane.wrapW;
           }
         } else if (lane.type === 'water') {
           for (const l of lane.logs) {
             l.x += lane.dir * lane.speed * dt;
-            if (lane.dir > 0 && l.x > COLS + 1) l.x = -l.w - 0.5;
-            if (lane.dir < 0 && l.x + l.w < -1) l.x = COLS + 0.5;
+            if (lane.dir > 0 && l.x > COLS + 1.5) l.x -= lane.wrapW;
+            if (lane.dir < 0 && l.x < -l.w - 0.5) l.x += lane.wrapW;
           }
         }
       }
 
       if (player.hopping) {
-        player.hop += dt * 8.4;
+        player.hop += dt * 8.6;
         if (player.hop >= 1) {
-          player.hop = 1;
-          player.hopping = false;
-          player.x = player.targetX;
-          player.y = player.targetY;
-          player.col = Math.round(player.x);
-          player.row = player.targetY;
-          if (player.row > maxRow) {
-            maxRow = player.row;
-            totalScore += 1;
-            updateHUD();
-          }
-          if (player.row === levelCfg.steps) {
-            handleWin();
-          }
+          player.hop = 1; player.hopping = false;
+          player.x = player.targetX; player.y = player.targetY;
+          player.col = Math.round(player.x); player.row = player.targetY;
+          if (player.row > maxRow) { maxRow = player.row; totalScore += 1; updateHUD(); }
+          if (player.row === levelCfg.steps) handleWin();
         } else {
           player.x = player.startX + (player.targetX - player.startX) * player.hop;
           player.y = player.startY + (player.targetY - player.startY) * player.hop;
         }
       }
 
-      const targetCam = Math.max(0, player.y - 0.4);
-      cameraY += (targetCam - cameraY) * Math.min(1, dt * 6.5);
+      cameraY += (Math.max(0, player.y - 0.4) - cameraY) * Math.min(1, dt * 6.5);
 
       if (playing && !dead && !won) {
         const lane = lanes[player.row];
@@ -918,34 +807,19 @@
           for (const item of lane.items) {
             if (!item.collected && Math.abs(player.x - item.col) < 0.55) {
               item.collected = true;
-              const sx = (item.col + 0.5) * TILE;
-              const sy = worldToScreenY(player.row);
-              if (item.kind === 'red') {
-                redPackets++; totalScore += 5;
-                spawnBurst(sx, sy, '#ef4444', 14);
-                showFloatText('+5 🧧', sx, sy - 16, '#ef4444');
-                sfxRed();
-              } else {
-                coins++; totalScore += 10;
-                spawnBurst(sx, sy, '#facc15', 14);
-                showFloatText('+10 🪙', sx, sy - 16, '#d97706');
-                sfxCoin();
-              }
+              const sx = (item.col + 0.5) * TILE, sy = worldToScreenY(player.row);
+              if (item.kind === 'red') { redPackets++; totalScore += 5; spawnBurst(sx, sy, '#ef4444', 14); showFloatText('+5 🧧', sx, sy - 16, '#ef4444'); sfxRed(); }
+              else { coins++; totalScore += 10; spawnBurst(sx, sy, '#facc15', 14); showFloatText('+10 🪙', sx, sy - 16, '#d97706'); sfxCoin(); }
               updateHUD();
             }
           }
-
           if (invincibleTimer <= 0) {
             if (lane.type === 'road') {
+              const px = player.x + 0.5;
               for (const c of lane.cars) {
-                const px = player.x + 0.5;
-                if (px > c.x + 0.16 && px < c.x + c.w - 0.16) {
-                  triggerFail('car');
-                  break;
-                }
+                if (px > c.x + 0.16 && px < c.x + c.w - 0.16) { triggerFail('car'); break; }
               }
-            }
-            if (lane.type === 'water') {
+            } else if (lane.type === 'water') {
               let onLog = false;
               const px = player.x + 0.5;
               for (const l of lane.logs) {
@@ -954,9 +828,7 @@
               if (onLog) {
                 player.x += lane.dir * lane.speed * dt;
                 if (player.x < -0.6 || player.x > COLS - 0.4) triggerFail('edge');
-              } else {
-                triggerFail('water');
-              }
+              } else { triggerFail('water'); }
             }
           }
         }
@@ -966,85 +838,88 @@
       particles = particles.filter(p => p.life > 0);
     }
 
+    // 2.5D 立體繪圖
     function drawTree(cx, cy, kind) {
-      ctx.fillStyle = 'rgba(0,0,0,0.18)';
-      ctx.beginPath();
-      ctx.ellipse(cx, cy + TILE * 0.24, TILE * 0.34, TILE * 0.14, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.16)';
+      ctx.beginPath(); ctx.ellipse(cx, cy + TILE * 0.24, TILE * 0.36, TILE * 0.14, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#92400e';
-      ctx.fillRect(cx - TILE * 0.09, cy - TILE * 0.06, TILE * 0.18, TILE * 0.32);
-      const pal = kind === 'sakura' ? ['#f472b6', '#fbcfe8'] : kind === 'lavender' ? ['#a855f7', '#e9d5ff'] : ['#16a34a', '#4ade80'];
-      ctx.fillStyle = pal[0];
-      ctx.beginPath();
-      ctx.arc(cx, cy - TILE * 0.18, TILE * 0.32, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = pal[1];
-      ctx.beginPath();
-      ctx.arc(cx - TILE * 0.09, cy - TILE * 0.27, TILE * 0.19, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.roundRect(cx - TILE * 0.09, cy - TILE * 0.06, TILE * 0.18, TILE * 0.32, 4); ctx.fill();
+      const pal = kind === 'sakura' ? ['#f472b6', '#f9a8d4', '#fce7f3'] : kind === 'lavender' ? ['#a855f7', '#c084fc', '#f3e8ff'] : ['#16a34a', '#22c55e', '#86efac'];
+      ctx.fillStyle = pal[0]; ctx.beginPath(); ctx.arc(cx, cy - TILE * 0.16, TILE * 0.32, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = pal[1]; ctx.beginPath(); ctx.arc(cx - TILE * 0.09, cy - TILE * 0.25, TILE * 0.22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = pal[2]; ctx.beginPath(); ctx.arc(cx - TILE * 0.14, cy - TILE * 0.31, TILE * 0.1, 0, Math.PI * 2); ctx.fill();
     }
 
     function drawCar(c, lane, y) {
-      const x = c.x * TILE, w = c.w * TILE, h = TILE * 0.68, cy = y - h / 2;
-      ctx.fillStyle = 'rgba(0,0,0,0.3)';
-      ctx.beginPath(); ctx.roundRect(x + 2, cy + 6, w, h, 11); ctx.fill();
-      ctx.fillStyle = c.color;
-      ctx.beginPath(); ctx.roundRect(x, cy, w, h, 11); ctx.fill();
-      ctx.strokeStyle = c.trim; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = c.top;
-      ctx.beginPath(); ctx.roundRect(x + w * 0.18, cy + 5, w * 0.62, h * 0.54, 7); ctx.fill();
+      const x = c.x * TILE, w = c.w * TILE, h = TILE * 0.66, cy = y - h / 2;
+      // 柔和投影
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.beginPath(); ctx.roundRect(x + 2, cy + 7, w, h, 11); ctx.fill();
+      // 立體側面厚度
+      ctx.fillStyle = c.side;
+      ctx.beginPath(); ctx.roundRect(x, cy + 4, w, h, 10); ctx.fill();
+      // 車身主體
+      ctx.fillStyle = c.body;
+      ctx.beginPath(); ctx.roundRect(x, cy, w, h - 4, 10); ctx.fill();
+      // 車頂與擋風玻璃反光
+      ctx.fillStyle = c.roof;
+      ctx.beginPath(); ctx.roundRect(x + w * 0.18, cy + 4, w * 0.62, h * 0.52, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.fillRect(x + w * 0.24, cy + 7, w * 0.18, 4);
+      // 車燈
       ctx.fillStyle = '#fef08a';
       const lx = lane.dir > 0 ? x + w - 6 : x + 2;
-      ctx.fillRect(lx, cy + 7, 4, 8); ctx.fillRect(lx, cy + h - 15, 4, 8);
+      ctx.beginPath(); ctx.arc(lx + 2, cy + 10, 3, 0, Math.PI * 2); ctx.arc(lx + 2, cy + h - 14, 3, 0, Math.PI * 2); ctx.fill();
     }
 
     function drawLog(l, y) {
-      const x = l.x * TILE, w = l.w * TILE, h = TILE * 0.66, ly = y - h / 2;
-      ctx.fillStyle = 'rgba(12, 74, 110, 0.35)';
-      ctx.beginPath(); ctx.roundRect(x, ly + 6, w, h, 15); ctx.fill();
-      ctx.fillStyle = '#b45309';
-      ctx.beginPath(); ctx.roundRect(x, ly, w, h, 15); ctx.fill();
+      const x = l.x * TILE, w = l.w * TILE, h = TILE * 0.64, ly = y - h / 2;
+      ctx.fillStyle = 'rgba(12, 74, 110, 0.25)';
+      ctx.beginPath(); ctx.roundRect(x, ly + 7, w, h, 15); ctx.fill();
+      ctx.fillStyle = '#92400e';
+      ctx.beginPath(); ctx.roundRect(x, ly + 4, w, h, 14); ctx.fill();
       ctx.fillStyle = '#d97706';
-      ctx.beginPath(); ctx.roundRect(x + 4, ly + 4, w - 8, h * 0.56, 11); ctx.fill();
-      ctx.strokeStyle = '#92400e'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(x + 16, ly + h * 0.45); ctx.lineTo(x + w - 16, ly + h * 0.45); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(x, ly, w, h - 4, 14); ctx.fill();
+      // 木頭切面年輪
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath(); ctx.ellipse(x + 8, ly + (h - 4) / 2, 6, (h - 8) / 2, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#92400e'; ctx.lineWidth = 1.5; ctx.stroke();
     }
 
     function drawSheep() {
       if (dead) return;
-      if (invincibleTimer > 0 && Math.floor(animTime * 16) % 2 === 0) return; // 無敵閃爍效果
+      if (invincibleTimer > 0 && Math.floor(animTime * 16) % 2 === 0) return;
       const cx = (player.x + 0.5) * TILE;
       const hopArc = player.hopping ? Math.sin(player.hop * Math.PI) * (TILE * 0.5) : 0;
       const baseY = worldToScreenY(player.y);
       const cy = baseY - hopArc;
 
-      const shadowScale = 1 - hopArc / (TILE * 1.15);
-      ctx.fillStyle = 'rgba(0,0,0,0.22)';
-      ctx.beginPath();
-      ctx.ellipse(cx, baseY + TILE * 0.16, TILE * 0.31 * shadowScale, TILE * 0.13 * shadowScale, 0, 0, Math.PI * 2);
-      ctx.fill();
+      const s = 1 - hopArc / (TILE * 1.15);
+      ctx.fillStyle = 'rgba(0,0,0,0.2)';
+      ctx.beginPath(); ctx.ellipse(cx, baseY + TILE * 0.17, TILE * 0.32 * s, TILE * 0.12 * s, 0, 0, Math.PI * 2); ctx.fill();
 
       const r = TILE * 0.33;
-      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#d8b4fe'; ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-      ctx.fillStyle = '#f9a8d4';
+      // 雲朵捲毛外框
+      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2.2;
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r * 0.52, cy + Math.sin(a) * r * 0.52, r * 0.52, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.beginPath(); ctx.arc(cx, cy, r * 0.85, 0, Math.PI * 2); ctx.fill();
+      // 可愛耳朵
+      ctx.fillStyle = '#fbcfe8';
       ctx.beginPath();
-      ctx.ellipse(cx - r * 0.85, cy - r * 0.08, 7.5, 5, -0.4, 0, Math.PI * 2);
-      ctx.ellipse(cx + r * 0.85, cy - r * 0.08, 7.5, 5, 0.4, 0, Math.PI * 2);
+      ctx.ellipse(cx - r * 0.88, cy - r * 0.05, 7.5, 5, -0.35, 0, Math.PI * 2);
+      ctx.ellipse(cx + r * 0.88, cy - r * 0.05, 7.5, 5, 0.35, 0, Math.PI * 2);
       ctx.fill();
-
+      // 2027 招財金角
       ctx.fillStyle = '#fbbf24'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(cx - r * 0.38, cy - r * 0.82, 4.5, 0, Math.PI * 2);
-      ctx.arc(cx + r * 0.38, cy - r * 0.82, 4.5, 0, Math.PI * 2);
-      ctx.fill(); ctx.stroke();
-
-      ctx.fillStyle = '#3b0764';
-      ctx.beginPath(); ctx.arc(cx - 6, cy - 2, 2.7, 0, Math.PI * 2); ctx.arc(cx + 6, cy - 2, 2.7, 0, Math.PI * 2); ctx.fill();
-
+      ctx.beginPath(); ctx.arc(cx - r * 0.35, cy - r * 0.85, 4.5, 0, Math.PI * 2); ctx.arc(cx + r * 0.35, cy - r * 0.85, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // 眼睛與腮紅
+      ctx.fillStyle = '#4c1d95';
+      ctx.beginPath(); ctx.arc(cx - 5.5, cy - 1.5, 2.7, 0, Math.PI * 2); ctx.arc(cx + 5.5, cy - 1.5, 2.7, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#f472b6';
-      ctx.beginPath(); ctx.arc(cx - 10.5, cy + 4, 3.3, 0, Math.PI * 2); ctx.arc(cx + 10.5, cy + 4, 3.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx - 10, cy + 4, 3.5, 0, Math.PI * 2); ctx.arc(cx + 10, cy + 4, 3.5, 0, Math.PI * 2); ctx.fill();
     }
 
     function draw() {
@@ -1059,24 +934,17 @@
         const topY = y - TILE / 2;
 
         if (lane.type === 'finish') {
-          // 彩繪終點春聯門框
-          ctx.fillStyle = '#ef4444';
-          ctx.fillRect(0, topY, W, TILE + 1);
+          ctx.fillStyle = '#ef4444'; ctx.fillRect(0, topY, W, TILE + 1);
           ctx.fillStyle = '#fef08a';
-          for (let i = 0; i < COLS; i++) {
-            if (i % 2 === 0) ctx.fillRect(i * TILE, topY, TILE, 8);
-          }
-          ctx.font = `900 ${Math.floor(TILE * 0.42)}px "Zen Maru Gothic", sans-serif`;
-          ctx.fillStyle = '#fef08a';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
+          for (let i = 0; i < COLS; i += 2) ctx.fillRect(i * TILE, topY, TILE, 7);
+          ctx.font = `900 ${Math.floor(TILE * 0.4)}px "Zen Maru Gothic", sans-serif`;
+          ctx.fillStyle = '#fef08a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.fillText('🧧 2027 終點春聯門 🧧', W / 2, y + 3);
         } else if (lane.type === 'grass') {
           ctx.fillStyle = r % 2 === 0 ? t.grassA : t.grassB;
           ctx.fillRect(0, topY, W, TILE + 1);
           for (const f of lane.flowers) {
-            ctx.fillStyle = f.c;
-            ctx.beginPath(); ctx.arc(f.x * TILE, y + f.yOff * TILE, 3.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = f.c; ctx.beginPath(); ctx.arc(f.x * TILE, y + f.yOff * TILE, 3.5, 0, Math.PI * 2); ctx.fill();
           }
         } else if (lane.type === 'road') {
           ctx.fillStyle = r % 2 === 0 ? t.roadA : t.roadB;
@@ -1086,18 +954,16 @@
         } else if (lane.type === 'water') {
           ctx.fillStyle = r % 2 === 0 ? t.waterA : t.waterB;
           ctx.fillRect(0, topY, W, TILE + 1);
-          ctx.fillStyle = 'rgba(255,255,255,0.32)';
-          const off = (animTime * 32 + r * 35) % (W + 60);
-          ctx.fillRect(off - 30, y - 10, 28, 4);
-          ctx.fillRect((off + W * 0.52) % W - 20, y + 10, 24, 4);
+          ctx.fillStyle = 'rgba(255,255,255,0.38)';
+          const off = (animTime * 30 + r * 35) % (W + 60);
+          ctx.beginPath(); ctx.roundRect(off - 30, y - 10, 28, 4, 2); ctx.roundRect((off + W * 0.5) % W - 20, y + 10, 24, 4, 2); ctx.fill();
         }
 
         if (lane.type === 'water') for (const l of lane.logs) drawLog(l, y);
         for (const item of lane.items) {
           if (item.collected) continue;
-          const ix = (item.col + 0.5) * TILE;
-          const bob = Math.sin(animTime * 5 + item.col) * 3;
-          ctx.font = `${Math.floor(TILE * 0.58)}px "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+          const ix = (item.col + 0.5) * TILE, bob = Math.sin(animTime * 5 + item.col) * 3;
+          ctx.font = `${Math.floor(TILE * 0.56)}px "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.fillText(item.kind === 'red' ? '🧧' : '🪙', ix, y + bob);
         }
@@ -1107,8 +973,7 @@
       }
 
       for (const p of particles) {
-        ctx.globalAlpha = Math.max(0, p.life);
-        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.color;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
@@ -1122,8 +987,8 @@
       requestAnimationFrame(loop);
     }
 
-    // 初始化第 1 關背景畫面
-    for (let r = 0; r <= 20; r++) lanes.push(createLane(r));
+    // 預覽背景
+    for (let r = 0; r <= 20; r++) lanes.push(r < 2 || r % 3 === 0 ? makeGrassLane(r, false) : makeRoadLane(r));
     requestAnimationFrame(loop);
   </script>
 </body>
