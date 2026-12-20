@@ -14,9 +14,11 @@
     gtag('config', 'G-71EX1N4998');
   </script>
 
+  <!-- 現代俐落黑體（類似圖片「翻牌挑戰」字體） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+
   <style>
     * {
       box-sizing: border-box;
@@ -33,8 +35,8 @@
       height: 100%;
       overflow: hidden;
       overscroll-behavior: none;
-      background: #2e1065;
-      font-family: 'Zen Maru Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #1e1b4b;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
     }
 
     #gameWrapper {
@@ -44,8 +46,8 @@
       max-width: 500px;
       margin: 0 auto;
       overflow: hidden;
-      background: #86efac;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+      background: #a7f3d0;
+      box-shadow: 0 0 45px rgba(0, 0, 0, 0.55);
       touch-action: none;
     }
 
@@ -76,11 +78,12 @@
     }
 
     .level-pill {
-      background: linear-gradient(135deg, #ec4899, #a855f7);
+      background: linear-gradient(135deg, #f472b6, #a855f7);
       color: #fff;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 900;
-      padding: 4px 12px;
+      letter-spacing: 0.03em;
+      padding: 4px 13px;
       border-radius: 99px;
       border: 2.5px solid #fff;
       box-shadow: 0 3px 0 rgba(88, 28, 135, 0.35);
@@ -89,22 +92,23 @@
 
     .score-pill {
       background: rgba(255, 255, 255, 0.94);
-      border: 3px solid #c084fc;
-      border-radius: 18px;
-      padding: 5px 12px;
-      box-shadow: 0 4px 0 rgba(88, 28, 135, 0.2);
+      backdrop-filter: blur(6px);
+      border: 2.5px solid #d8b4fe;
+      border-radius: 16px;
+      padding: 6px 12px;
+      box-shadow: 0 4px 12px rgba(30, 27, 75, 0.16);
     }
 
     .progress-text {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 900;
-      color: #581c87;
-      line-height: 1.15;
+      color: #3b0764;
+      line-height: 1.2;
     }
 
     .bonus-text {
       font-size: 0.72rem;
-      font-weight: 900;
+      font-weight: 700;
       color: #db2777;
       margin-top: 2px;
     }
@@ -118,26 +122,26 @@
     }
 
     .revive-badge {
-      background: linear-gradient(135deg, #f97316, #fb923c);
+      background: linear-gradient(135deg, #fb923c, #f97316);
       color: #fff;
       font-size: 0.72rem;
-      font-weight: 900;
-      padding: 4px 10px;
+      font-weight: 700;
+      padding: 4px 11px;
       border-radius: 99px;
       border: 2px solid #fff;
       box-shadow: 0 3px 0 rgba(194, 65, 12, 0.35);
     }
 
     .revive-badge.used {
-      background: #94a3b8;
-      box-shadow: 0 3px 0 #475569;
+      background: #64748b;
+      box-shadow: 0 3px 0 #334155;
     }
 
     .sound-btn {
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      border: 3px solid #fff;
+      border: 2.5px solid #fff;
       background: linear-gradient(135deg, #a855f7, #ec4899);
       color: #fff;
       font-size: 1.15rem;
@@ -145,12 +149,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 0 rgba(76, 29, 149, 0.35);
+      box-shadow: 0 4px 0 rgba(76, 29, 149, 0.32);
     }
 
     .sound-btn:active {
       transform: translateY(2px);
-      box-shadow: 0 2px 0 rgba(76, 29, 149, 0.35);
+      box-shadow: 0 2px 0 rgba(76, 29, 149, 0.32);
     }
 
     /* 手機方向鍵 */
@@ -164,17 +168,17 @@
       grid-template-rows: repeat(2, 54px);
       gap: 8px;
       z-index: 10;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .dpad-btn {
-      border: 3px solid rgba(255, 255, 255, 0.95);
-      border-radius: 18px;
-      background: linear-gradient(180deg, rgba(192, 132, 252, 0.92), rgba(147, 51, 234, 0.92));
+      border: 2.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(168, 85, 247, 0.92), rgba(126, 34, 206, 0.92));
       color: #fff;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 900;
-      box-shadow: 0 5px 0 rgba(88, 28, 135, 0.5);
+      box-shadow: 0 5px 0 rgba(59, 7, 100, 0.5);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -184,7 +188,7 @@
 
     .dpad-btn:active {
       transform: translateY(4px);
-      box-shadow: 0 1px 0 rgba(88, 28, 135, 0.5);
+      box-shadow: 0 1px 0 rgba(59, 7, 100, 0.5);
     }
 
     .dpad-up {
@@ -201,7 +205,7 @@
     .floating-text {
       position: absolute;
       font-weight: 900;
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       pointer-events: none;
       z-index: 15;
       text-shadow: 0 2px 0 #fff, 0 -1px 0 #fff, 1px 0 0 #fff, -1px 0 0 #fff;
@@ -217,8 +221,8 @@
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(46, 16, 101, 0.58);
-      backdrop-filter: blur(5px);
+      background: rgba(30, 27, 75, 0.62);
+      backdrop-filter: blur(6px);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -226,30 +230,28 @@
       z-index: 20;
     }
 
-    .overlay.hidden {
-      display: none;
-    }
+    .overlay.hidden { display: none; }
 
     .card {
       width: 100%;
       max-width: 345px;
-      background: linear-gradient(180deg, #ffffff 0%, #fdf4ff 100%);
-      border: 4px solid #d8b4fe;
-      border-radius: 28px;
+      background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
+      border: 3px solid #d8b4fe;
+      border-radius: 26px;
       padding: 24px 20px;
       text-align: center;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.38);
       animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     @keyframes popIn {
-      0% { transform: scale(0.8); opacity: 0; }
+      0% { transform: scale(0.84); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
 
-    .card-emoji { font-size: 3.5rem; line-height: 1.1; margin-bottom: 6px; }
-    .card-title { margin: 0 0 6px; font-size: 1.45rem; font-weight: 900; color: #581c87; }
-    .card-desc { margin: 0 0 14px; font-size: 0.9rem; color: #7e22ce; line-height: 1.5; }
+    .card-emoji { font-size: 3.3rem; line-height: 1.1; margin-bottom: 6px; }
+    .card-title { margin: 0 0 8px; font-size: 1.55rem; font-weight: 900; letter-spacing: 0.04em; color: #3b0764; }
+    .card-desc { margin: 0 0 14px; font-size: 0.9rem; font-weight: 500; color: #581c87; line-height: 1.6; }
 
     .stat-row {
       display: grid;
@@ -260,22 +262,23 @@
 
     .stat-item {
       background: #f3e8ff;
-      border: 2px solid #d8b4fe;
-      border-radius: 16px;
+      border: 2px solid #e9d5ff;
+      border-radius: 14px;
       padding: 8px;
     }
 
-    .stat-item .label { font-size: 0.72rem; color: #9333ea; font-weight: 700; }
-    .stat-item .val { font-size: 1.38rem; font-weight: 900; color: #4c1d95; }
+    .stat-item .label { font-size: 0.72rem; color: #7e22ce; font-weight: 700; }
+    .stat-item .val { font-size: 1.35rem; font-weight: 900; color: #3b0764; margin-top: 2px; }
 
     .btn {
       width: 100%;
       padding: 13px 16px;
-      border-radius: 18px;
+      border-radius: 14px;
       border: none;
       font-family: inherit;
       font-size: 1rem;
       font-weight: 900;
+      letter-spacing: 0.03em;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
@@ -285,11 +288,11 @@
       margin-top: 8px;
     }
 
-    .btn:active { transform: scale(0.96); }
-    .btn-play { background: linear-gradient(135deg, #ec4899, #a855f7); color: #fff; box-shadow: 0 5px 0 #7e22ce; }
-    .btn-shopee { background: linear-gradient(135deg, #f97316, #fb923c); color: #fff; box-shadow: 0 5px 0 #c2410c; }
-    .btn-soft { background: #f3e8ff; color: #7e22ce; border: 2px solid #d8b4fe; }
-    .tip { margin-top: 10px; font-size: 0.75rem; color: #9333ea; }
+    .btn:active { transform: scale(0.97); }
+    .btn-play { background: linear-gradient(135deg, #f472b6, #a855f7); color: #fff; box-shadow: 0 4px 0 #7e22ce; }
+    .btn-shopee { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #3b0764; box-shadow: 0 4px 0 #b45309; }
+    .btn-soft { background: #f3e8ff; color: #6b21a8; border: 2px solid #d8b4fe; font-weight: 700; }
+    .tip { margin-top: 10px; font-size: 0.75rem; font-weight: 500; color: #7e22ce; }
   </style>
 </head>
 <body>
@@ -305,7 +308,7 @@
         </div>
       </div>
       <div class="hud-right">
-        <div class="revive-badge" id="reviveBadge">❤️ 復活可用</div>
+        <div class="revive-badge" id="reviveBadge">❤️ 全程復活 1 次</div>
         <button class="sound-btn" id="soundBtn" title="音樂與音效開關">🔊</button>
       </div>
     </div>
@@ -320,10 +323,10 @@
     <div class="overlay" id="startOverlay">
       <div class="card">
         <div class="card-emoji">🐑🏮</div>
-        <h1 class="card-title">2027 招財小羊過馬路</h1>
-        <p class="card-desc">共 <b>10 關</b> 精緻挑戰！途中設有<b>安全草地休息區</b>，車隊不重疊更公平～每關可復活 <b>1 次</b>，第二次失敗退回第 1 關！</p>
-        <button class="btn btn-play" id="startBtn">開始挑戰第 1 關！</button>
-        <div class="tip">點選開始即自動播放可愛輕音樂（記得關靜音）</div>
+        <h1 class="card-title">招財小羊過馬路</h1>
+        <p class="card-desc">共 <b>10 關</b> 挑戰！途中設有<b>安全草地休息區</b>，閃開汽車、踩穩浮木過河。<br>全 10 關<b>總共只能復活 1 次</b>，用完再失敗就退回第 1 關！</p>
+        <button class="btn btn-play" id="startBtn">開始挑戰第 1 關</button>
+        <div class="tip">點選開始即播放可愛輕音樂（記得關靜音鍵）</div>
       </div>
     </div>
 
@@ -331,10 +334,10 @@
       <div class="card">
         <div class="card-emoji" id="winEmoji">🎉</div>
         <h2 class="card-title" id="winTitle">第 1 關 過關！</h2>
-        <p class="card-desc" id="winDesc">太強了！小羊順利通過春聯門框啦！</p>
+        <p class="card-desc" id="winDesc">太強了！小羊順利通過春聯門框！</p>
         <div class="stat-row">
           <div class="stat-item"><div class="label">目前總分</div><div class="val" id="winScore">0</div></div>
-          <div class="stat-item"><div class="label">下一關目標</div><div class="val" id="winNext">18 步</div></div>
+          <div class="stat-item"><div class="label">下一關目標</div><div class="val" id="winNext">19 步</div></div>
         </div>
         <a href="https://s.shopee.tw/3g6AWlnemq" target="_blank" rel="noopener noreferrer" class="btn btn-shopee">🧧 逛逛 2027 羊年招財春聯</a>
         <button class="btn btn-play" id="nextLevelBtn">前進下一關 →</button>
@@ -345,13 +348,13 @@
       <div class="card">
         <div class="card-emoji" id="failEmoji">🚗💥</div>
         <h2 class="card-title" id="failTitle">差一點就過關了！</h2>
-        <p class="card-desc" id="failDesc">點擊下方連結去蝦皮逛春聯，馬上幫小羊<b>原地復活一次</b>（附 2.5 秒無敵保護）！</p>
+        <p class="card-desc" id="failDesc">點擊下方連結去蝦皮逛春聯，馬上幫小羊<b>原地復活一次</b>（全 10 關唯一一次機會）！</p>
         <div class="stat-row">
           <div class="stat-item"><div class="label">卡在關卡</div><div class="val" id="failLevel">第 1 關</div></div>
           <div class="stat-item"><div class="label">總分紀錄</div><div class="val" id="failScore">0</div></div>
         </div>
         <div id="reviveBtnGroup">
-          <a href="https://s.shopee.tw/3g6AWlnemq" target="_blank" rel="noopener noreferrer" class="btn btn-shopee" id="reviveLinkBtn">🧧 點蝦皮逛春聯・原地復活！</a>
+          <a href="https://s.shopee.tw/3g6AWlnemq" target="_blank" rel="noopener noreferrer" class="btn btn-shopee" id="reviveLinkBtn">🧧 點蝦皮逛春聯・原地復活</a>
           <button class="btn btn-soft" id="giveUpBtn">不復活，直接從第 1 關重來</button>
         </div>
         <div id="restartOnlyGroup" style="display:none;">
@@ -363,7 +366,7 @@
   </div>
 
   <script>
-    // 防止 iPhone 雙擊放大畫面
+    // 防止手機雙擊放大畫面
     let lastTouchEnd = 0;
     document.addEventListener('touchend', e => {
       const now = Date.now();
@@ -394,13 +397,33 @@
     window.addEventListener('resize', resize);
     resize();
 
-    // 柔和馬卡龍／粉彩 2.5D 主題
+    // 精緻高辨識度主題色系
     const THEMES = {
-      day: { grassA: '#b8f2b6', grassB: '#9ee89b', roadA: '#475569', roadB: '#3b4759', waterA: '#7dd3fc', waterB: '#38bdf8', line: '#fef08a', tree: 'green' },
-      sakura: { grassA: '#fce7f3', grassB: '#fbcfe8', roadA: '#4c1d95', roadB: '#3b0764', waterA: '#93c5fd', waterB: '#60a5fa', line: '#fef9c3', tree: 'sakura' },
-      sunset: { grassA: '#fef3c7', grassB: '#fde68a', roadA: '#57534e', roadB: '#44403c', waterA: '#67e8f9', waterB: '#22d3ee', line: '#fef08a', tree: 'lavender' },
-      night: { grassA: '#c7d2fe', grassB: '#a5b4fc', roadA: '#312e81', roadB: '#1e1b4b', waterA: '#38bdf8', waterB: '#0284c7', line: '#f9a8d4', tree: 'lavender' },
-      gold: { grassA: '#fef9c3', grassB: '#fef08a', roadA: '#581c87', roadB: '#4c1d95', waterA: '#67e8f9', waterB: '#06b6d4', line: '#ffffff', tree: 'sakura' }
+      day: {
+        grassA: '#bbf7d0', grassB: '#a7f3d0', tuft: '#4ade80',
+        curb: '#cbd5e1', roadA: '#475569', roadB: '#3b485b', line: '#fde047',
+        waterA: '#38bdf8', waterB: '#0ea5e9', foam: '#e0f2fe', tree: 'green'
+      },
+      sakura: {
+        grassA: '#fce7f3', grassB: '#f9d8eb', tuft: '#f472b6',
+        curb: '#e9d5ff', roadA: '#581c87', roadB: '#4c1d95', line: '#fef08a',
+        waterA: '#60a5fa', waterB: '#3b82f6', foam: '#eff6ff', tree: 'sakura'
+      },
+      sunset: {
+        grassA: '#fef3c7', grassB: '#fde68a', tuft: '#f59e0b',
+        curb: '#fed7aa', roadA: '#57534e', roadB: '#44403c', line: '#fef08a',
+        waterA: '#22d3ee', waterB: '#06b6d4', foam: '#ecfeff', tree: 'lavender'
+      },
+      night: {
+        grassA: '#ddd6fe', grassB: '#cfc4fe', tuft: '#8b5cf6',
+        curb: '#e9d5ff', roadA: '#312e81', roadB: '#252267', line: '#f9a8d4',
+        waterA: '#0284c7', waterB: '#0369a1', foam: '#bae6fd', tree: 'lavender'
+      },
+      gold: {
+        grassA: '#fef9c3', grassB: '#fef08a', tuft: '#eab308',
+        curb: '#fde68a', roadA: '#5b21b6', roadB: '#4c1d95', line: '#ffffff',
+        waterA: '#06b6d4', waterB: '#0891b2', foam: '#cffafe', tree: 'sakura'
+      }
     };
 
     const LEVELS = [
@@ -417,21 +440,20 @@
     ];
 
     const CAR_STYLES = [
-      { body: '#fb7185', roof: '#fff1f2', side: '#e11d48', w: 1.35 },
-      { body: '#fbbf24', roof: '#fffbeb', side: '#d97706', w: 1.65 },
-      { body: '#38bdf8', roof: '#f0f9ff', side: '#0284c7', w: 1.75 },
-      { body: '#c084fc', roof: '#faf5ff', side: '#9333ea', w: 1.5 },
-      { body: '#34d399', roof: '#ecfdf5', side: '#059669', w: 1.65 },
-      { body: '#f472b6', roof: '#fdf2f8', side: '#db2777', w: 1.4 }
+      { body: '#f43f5e', roof: '#ffe4e6', side: '#be123c', outline: '#881337', w: 1.45 },
+      { body: '#f59e0b', roof: '#fef3c7', side: '#b45309', outline: '#78350f', w: 1.72 },
+      { body: '#0ea5e9', roof: '#e0f2fe', side: '#0369a1', outline: '#0c4a6e', w: 1.80 },
+      { body: '#a855f7', roof: '#f3e8ff', side: '#7e22ce', outline: '#581c87', w: 1.55 },
+      { body: '#10b981', roof: '#d1fae5', side: '#047857', outline: '#064e3b', w: 1.68 },
+      { body: '#ec4899', roof: '#fce7f3', side: '#be185d', outline: '#831843', w: 1.45 }
     ];
 
-    // ========== 原創無版權可愛輕音樂 (Web Audio API 即時合成) ==========
+    // ========== 原創無版權可愛輕音樂 ==========
     let soundOn = true;
     let audioCtx = null;
     let bgmTimer = null;
     let bgmNoteIdx = 0;
 
-    // 輕快可愛的 C 大調八音盒旋律（完全原創無版權）
     const MELODY = [
       523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 0,
       698.46, 659.25, 587.33, 523.25, 587.33, 659.25, 783.99, 0,
@@ -468,7 +490,6 @@
         const f = MELODY[bgmNoteIdx % MELODY.length];
         bgmNoteIdx++;
         if (f > 0) {
-          // 柔和的八音盒音色
           playNote(f, f, 0.24, 'sine', 0.085);
           playNote(f * 2, f * 2, 0.14, 'triangle', 0.025);
         }
@@ -505,52 +526,42 @@
       setTimeout(() => el.remove(), 800);
     }
 
-    // 遊戲狀態
+    // 遊戲狀態（全 10 關唯一 1 次復活）
     let currentLevelIdx = 0;
     let levelCfg = LEVELS[0];
     let lanes = [];
     let particles = [];
     let player = { col: 4, row: 0, x: 4, y: 0, startX: 4, startY: 0, targetX: 4, targetY: 0, hop: 0, hopping: false };
     let cameraY = 0, maxRow = 0, totalScore = 0, redPackets = 0, coins = 0;
-    let reviveUsedInLevel = false, invincibleTimer = 0;
+    let reviveUsedAllRun = false; // 全 10 關總共只能復活 1 次
+    let invincibleTimer = 0;
     let playing = false, dead = false, won = false, lastTime = 0, animTime = 0;
 
-    // 關卡生成：保證「每過 2~3 條難關就插入 1 條安全休息草地」且「車子等距不重疊」
     function buildLevel(idx) {
       currentLevelIdx = idx;
       levelCfg = LEVELS[idx];
       lanes = [];
       particles = [];
-      reviveUsedInLevel = false;
       invincibleTimer = 0;
       dead = false; won = false; playing = true;
       maxRow = 0; cameraY = 0;
       player = { col: 4, row: 0, x: 4, y: 0, startX: 4, startY: 0, targetX: 4, targetY: 0, hop: 0, hopping: false };
 
       let r = 0;
-      // 起點 2 格安全草地
       lanes.push(makeGrassLane(r++, false));
       lanes.push(makeGrassLane(r++, true));
 
       while (r < levelCfg.steps) {
-        // 一組挑戰段落：2~3 條馬路或河流
         const groupLen = Math.min(levelCfg.steps - r, Math.random() < 0.5 ? 2 : 3);
         const groupType = Math.random() < 0.65 ? 'road' : 'water';
-
         for (let i = 0; i < groupLen; i++) {
           if (groupType === 'road') lanes.push(makeRoadLane(r++));
           else lanes.push(makeWaterLane(r++));
         }
-
-        // 每組挑戰結束，強制給 1 條安全休息草地！
-        if (r < levelCfg.steps) {
-          lanes.push(makeGrassLane(r++, true));
-        }
+        if (r < levelCfg.steps) lanes.push(makeGrassLane(r++, true));
       }
 
-      // 終點春聯門框
-      lanes.push({ row: levelCfg.steps, type: 'finish', obstacles: [], flowers: [], items: [], cars: [], logs: [] });
-      // 終點後方背景草地
+      lanes.push({ row: levelCfg.steps, type: 'finish', obstacles: [], flowers: [], tufts: [], items: [], cars: [], logs: [] });
       for (let k = 1; k <= 8; k++) lanes.push(makeGrassLane(levelCfg.steps + k, false));
 
       updateHUD();
@@ -560,12 +571,14 @@
     }
 
     function makeGrassLane(row, allowItem) {
-      const lane = { row, type: 'grass', obstacles: [], flowers: [], items: [], cars: [], logs: [] };
+      const lane = { row, type: 'grass', obstacles: [], flowers: [], tufts: [], items: [], cars: [], logs: [] };
       const flowerColors = ['#fef08a', '#f472b6', '#ffffff', '#c084fc'];
-      for (let i = 0; i < 5; i++) {
+      for (let i = 0; i < 6; i++) {
         lane.flowers.push({ x: Math.random() * COLS, yOff: (Math.random() - 0.5) * 0.55, c: flowerColors[i % flowerColors.length] });
       }
-      // 休息草地只在左右兩側偶爾放樹，中間保證寬敞可安全站立休息！
+      for (let i = 0; i < 5; i++) {
+        lane.tufts.push({ x: Math.random() * COLS, yOff: (Math.random() - 0.5) * 0.5 });
+      }
       if (row > 1 && row < levelCfg.steps && Math.random() < 0.65) {
         const edgeCol = Math.random() < 0.5 ? 0 : COLS - 1;
         lane.obstacles.push({ col: edgeCol, kind: levelCfg.theme.tree });
@@ -579,38 +592,31 @@
 
     function makeRoadLane(row) {
       const dir = row % 2 === 0 ? 1 : -1;
-      const speed = (1.35 + Math.random() * 0.75) * levelCfg.speedMul;
-      // 固定等距分配車子，絕對不會重疊！
+      const speed = (1.35 + Math.random() * 0.72) * levelCfg.speedMul;
       const numCars = 2;
-      const wrapW = COLS + 4; // 總循環寬度，保留充足空隙
+      const wrapW = COLS + 4.4;
       const spacing = wrapW / numCars;
       const cars = [];
       for (let i = 0; i < numCars; i++) {
         const s = CAR_STYLES[Math.floor(Math.random() * CAR_STYLES.length)];
-        cars.push({
-          x: i * spacing - 1.5,
-          w: s.w,
-          body: s.body,
-          roof: s.roof,
-          side: s.side
-        });
+        cars.push({ x: i * spacing - 1.5, w: s.w, body: s.body, roof: s.roof, side: s.side, outline: s.outline });
       }
       const items = Math.random() < 0.25 ? [{ col: 1 + Math.floor(Math.random() * (COLS - 2)), kind: 'coin', collected: false }] : [];
-      return { row, type: 'road', dir, speed, wrapW, cars, logs: [], obstacles: [], flowers: [], items };
+      return { row, type: 'road', dir, speed, wrapW, cars, logs: [], obstacles: [], flowers: [], tufts: [], items };
     }
 
     function makeWaterLane(row) {
       const dir = row % 2 === 0 ? 1 : -1;
       const speed = (1.05 + Math.random() * 0.45) * levelCfg.speedMul;
       const numLogs = 2;
-      const wrapW = COLS + 3.5;
+      const wrapW = COLS + 3.6;
       const spacing = wrapW / numLogs;
-      const logW = Math.max(2.2, 2.9 - currentLevelIdx * 0.06);
+      const logW = Math.max(2.25, 2.95 - currentLevelIdx * 0.06);
       const logs = [];
       for (let i = 0; i < numLogs; i++) {
         logs.push({ x: i * spacing - 1.0, w: logW });
       }
-      return { row, type: 'water', dir, speed, wrapW, cars: [], logs, obstacles: [], flowers: [], items: [] };
+      return { row, type: 'water', dir, speed, wrapW, cars: [], logs, obstacles: [], flowers: [], tufts: [], items: [] };
     }
 
     function updateHUD() {
@@ -618,8 +624,8 @@
       document.getElementById('progressEl').textContent = `終點 ${Math.min(maxRow, levelCfg.steps)} / ${levelCfg.steps} 步`;
       document.getElementById('bonusEl').textContent = `總分 ${totalScore} ｜ 🧧 ${redPackets} ｜ 🪙 ${coins}`;
       const badge = document.getElementById('reviveBadge');
-      badge.textContent = reviveUsedInLevel ? '復活已用' : '❤️ 復活可用';
-      badge.classList.toggle('used', reviveUsedInLevel);
+      badge.textContent = reviveUsedAllRun ? '復活已用完' : '❤️ 全程復活 1 次';
+      badge.classList.toggle('used', reviveUsedAllRun);
     }
 
     function spawnBurst(x, y, color, count = 16) {
@@ -635,7 +641,7 @@
       won = true; playing = false;
       sfxWin();
       trackEvent('level_clear', { level: levelCfg.id, score: totalScore });
-      spawnBurst((player.x + 0.5) * TILE, worldToScreenY(player.y), '#fbbf24', 28);
+      spawnBurst((player.x + 0.5) * TILE, worldToScreenY(player.y), '#fbbf24', 30);
 
       const isFinal = levelCfg.id === 10;
       document.getElementById('winEmoji').textContent = isFinal ? '👑🐑' : '🎉';
@@ -649,7 +655,7 @@
       const nextBtn = document.getElementById('nextLevelBtn');
       if (isFinal) {
         nextBtn.textContent = '再玩一次（從第 1 關）';
-        nextBtn.onclick = () => { totalScore = 0; redPackets = 0; coins = 0; trackEvent('game_start', { mode: 'replay_after_win' }); buildLevel(0); };
+        nextBtn.onclick = hardRestart;
       } else {
         nextBtn.textContent = `前進第 ${levelCfg.id + 1} 關 →`;
         nextBtn.onclick = () => buildLevel(currentLevelIdx + 1);
@@ -664,19 +670,19 @@
       if (reason === 'water' || reason === 'edge') { sfxSplash(); spawnBurst(sx, sy, '#38bdf8', 22); }
       else { sfxCrash(); spawnBurst(sx, sy, '#fb7185', 22); }
 
-      trackEvent('game_over', { level: levelCfg.id, reason, revive_used: reviveUsedInLevel });
+      trackEvent('game_over', { level: levelCfg.id, reason, revive_used: reviveUsedAllRun });
       document.getElementById('failEmoji').textContent = reason === 'water' || reason === 'edge' ? '💦🐑' : '🚗💥';
       document.getElementById('failLevel').textContent = `第 ${levelCfg.id} 關`;
       document.getElementById('failScore').textContent = totalScore;
 
-      if (!reviveUsedInLevel) {
+      if (!reviveUsedAllRun) {
         document.getElementById('failTitle').textContent = '哎呀！差一點就過關了！';
-        document.getElementById('failDesc').innerHTML = '點擊下方連結去蝦皮逛春聯，馬上幫小羊<b>原地復活一次</b>（附 2.5 秒無敵保護）！';
+        document.getElementById('failDesc').innerHTML = '點擊下方連結去蝦皮逛春聯，馬上幫小羊<b>原地復活一次</b>（全 10 關唯一一次機會）！';
         document.getElementById('reviveBtnGroup').style.display = 'block';
         document.getElementById('restartOnlyGroup').style.display = 'none';
       } else {
         document.getElementById('failTitle').textContent = '復活次數已用完！';
-        document.getElementById('failDesc').textContent = '好可惜呀～這次只能退回第 1 關從頭再挑戰一次囉！';
+        document.getElementById('failDesc').textContent = '好可惜呀～全程唯一一次復活已經用過，這次要退回第 1 關從頭挑戰囉！';
         document.getElementById('reviveBtnGroup').style.display = 'none';
         document.getElementById('restartOnlyGroup').style.display = 'block';
       }
@@ -684,7 +690,7 @@
     }
 
     function revivePlayer() {
-      reviveUsedInLevel = true; dead = false; playing = true; invincibleTimer = 2.5;
+      reviveUsedAllRun = true; dead = false; playing = true; invincibleTimer = 2.5;
       const lane = lanes[player.row];
       if (lane && lane.type === 'water') { player.row = Math.max(0, player.row - 1); player.y = player.row; }
       player.x = Math.max(1, Math.min(COLS - 2, Math.round(player.x)));
@@ -697,16 +703,16 @@
 
     function hardRestart() {
       totalScore = 0; redPackets = 0; coins = 0;
+      reviveUsedAllRun = false; // 只有從第 1 關重來才重置復活次數
       trackEvent('game_start', { mode: 'hard_restart' });
       buildLevel(0);
     }
 
     document.getElementById('startBtn').onclick = () => {
-      ensureAudio();
-      startBGM();
+      ensureAudio(); startBGM();
+      reviveUsedAllRun = false;
       trackEvent('game_start', { mode: 'initial' });
-      buildLevel(0);
-      sfxHop();
+      buildLevel(0); sfxHop();
     };
     document.getElementById('reviveLinkBtn').addEventListener('click', () => {
       trackEvent('revive_click', { level: levelCfg.id });
@@ -838,88 +844,199 @@
       particles = particles.filter(p => p.life > 0);
     }
 
-    // 2.5D 立體繪圖
+    // ========== 高辨識度 2.5D 立體繪圖 ==========
     function drawTree(cx, cy, kind) {
       ctx.fillStyle = 'rgba(0,0,0,0.16)';
       ctx.beginPath(); ctx.ellipse(cx, cy + TILE * 0.24, TILE * 0.36, TILE * 0.14, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#92400e';
-      ctx.beginPath(); ctx.roundRect(cx - TILE * 0.09, cy - TILE * 0.06, TILE * 0.18, TILE * 0.32, 4); ctx.fill();
-      const pal = kind === 'sakura' ? ['#f472b6', '#f9a8d4', '#fce7f3'] : kind === 'lavender' ? ['#a855f7', '#c084fc', '#f3e8ff'] : ['#16a34a', '#22c55e', '#86efac'];
-      ctx.fillStyle = pal[0]; ctx.beginPath(); ctx.arc(cx, cy - TILE * 0.16, TILE * 0.32, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = pal[1]; ctx.beginPath(); ctx.arc(cx - TILE * 0.09, cy - TILE * 0.25, TILE * 0.22, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = pal[2]; ctx.beginPath(); ctx.arc(cx - TILE * 0.14, cy - TILE * 0.31, TILE * 0.1, 0, Math.PI * 2); ctx.fill();
+      // 棕色樹幹 + 描邊
+      ctx.fillStyle = '#78350f';
+      ctx.strokeStyle = '#451a03';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.roundRect(cx - TILE * 0.1, cy - TILE * 0.06, TILE * 0.2, TILE * 0.32, 4); ctx.fill(); ctx.stroke();
+
+      const pal = kind === 'sakura'
+        ? ['#be185d', '#f472b6', '#fbcfe8']
+        : kind === 'lavender'
+          ? ['#6b21a8', '#c084fc', '#f3e8ff']
+          : ['#14532d', '#22c55e', '#86efac'];
+
+      ctx.fillStyle = pal[0];
+      ctx.beginPath(); ctx.arc(cx, cy - TILE * 0.15, TILE * 0.32, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = pal[1];
+      ctx.beginPath();
+      ctx.arc(cx - TILE * 0.14, cy - TILE * 0.21, TILE * 0.21, 0, Math.PI * 2);
+      ctx.arc(cx + TILE * 0.13, cy - TILE * 0.19, TILE * 0.2, 0, Math.PI * 2);
+      ctx.arc(cx, cy - TILE * 0.29, TILE * 0.23, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = pal[2];
+      ctx.beginPath(); ctx.arc(cx - TILE * 0.08, cy - TILE * 0.34, TILE * 0.1, 0, Math.PI * 2); ctx.fill();
     }
 
     function drawCar(c, lane, y) {
-      const x = c.x * TILE, w = c.w * TILE, h = TILE * 0.66, cy = y - h / 2;
-      // 柔和投影
-      ctx.fillStyle = 'rgba(0,0,0,0.22)';
-      ctx.beginPath(); ctx.roundRect(x + 2, cy + 7, w, h, 11); ctx.fill();
-      // 立體側面厚度
+      const x = c.x * TILE, w = c.w * TILE, h = TILE * 0.64, cy = y - h / 2;
+      // 投影
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      ctx.beginPath(); ctx.roundRect(x + 2, cy + 8, w, h, 11); ctx.fill();
+
+      // 明顯的四顆黑色輪胎
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.roundRect(x + w * 0.13, cy - 4, 13, 9, 3);
+      ctx.roundRect(x + w * 0.68, cy - 4, 13, 9, 3);
+      ctx.roundRect(x + w * 0.13, cy + h - 5, 13, 9, 3);
+      ctx.roundRect(x + w * 0.68, cy + h - 5, 13, 9, 3);
+      ctx.fill();
+
+      // 車身側面 + 深色清晰描邊
       ctx.fillStyle = c.side;
-      ctx.beginPath(); ctx.roundRect(x, cy + 4, w, h, 10); ctx.fill();
+      ctx.strokeStyle = c.outline;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(x, cy + 4, w, h, 10); ctx.fill(); ctx.stroke();
+
       // 車身主體
       ctx.fillStyle = c.body;
-      ctx.beginPath(); ctx.roundRect(x, cy, w, h - 4, 10); ctx.fill();
-      // 車頂與擋風玻璃反光
+      ctx.beginPath(); ctx.roundRect(x, cy, w, h - 4, 10); ctx.fill(); ctx.stroke();
+
+      // 前後擋風玻璃（淺藍反光）
+      ctx.fillStyle = '#bae6fd';
+      ctx.strokeStyle = c.outline;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(x + w * 0.14, cy + 4, w * 0.72, h * 0.56, 6); ctx.fill(); ctx.stroke();
+
+      // 車頂
       ctx.fillStyle = c.roof;
-      ctx.beginPath(); ctx.roundRect(x + w * 0.18, cy + 4, w * 0.62, h * 0.52, 7); ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.45)';
-      ctx.fillRect(x + w * 0.24, cy + 7, w * 0.18, 4);
-      // 車燈
+      ctx.beginPath(); ctx.roundRect(x + w * 0.28, cy + 6, w * 0.44, h * 0.44, 5); ctx.fill(); ctx.stroke();
+
+      // 玻璃反光
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.fillRect(x + w * 0.18, cy + 7, w * 0.08, 4);
+
+      // 方向車頭燈（亮黃）與車尾煞車燈（鮮紅）
+      const frontX = lane.dir > 0 ? x + w - 5 : x + 5;
+      const backX = lane.dir > 0 ? x + 4 : x + w - 4;
       ctx.fillStyle = '#fef08a';
-      const lx = lane.dir > 0 ? x + w - 6 : x + 2;
-      ctx.beginPath(); ctx.arc(lx + 2, cy + 10, 3, 0, Math.PI * 2); ctx.arc(lx + 2, cy + h - 14, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(frontX, cy + 9, 3.8, 0, Math.PI * 2); ctx.arc(frontX, cy + h - 13, 3.8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath(); ctx.arc(backX, cy + 9, 3, 0, Math.PI * 2); ctx.arc(backX, cy + h - 13, 3, 0, Math.PI * 2); ctx.fill();
     }
 
     function drawLog(l, y) {
-      const x = l.x * TILE, w = l.w * TILE, h = TILE * 0.64, ly = y - h / 2;
-      ctx.fillStyle = 'rgba(12, 74, 110, 0.25)';
-      ctx.beginPath(); ctx.roundRect(x, ly + 7, w, h, 15); ctx.fill();
-      ctx.fillStyle = '#92400e';
-      ctx.beginPath(); ctx.roundRect(x, ly + 4, w, h, 14); ctx.fill();
-      ctx.fillStyle = '#d97706';
-      ctx.beginPath(); ctx.roundRect(x, ly, w, h - 4, 14); ctx.fill();
-      // 木頭切面年輪
+      const x = l.x * TILE, w = l.w * TILE, h = TILE * 0.62, ly = y - h / 2;
+      // 水面白色波浪邊框（一眼看出浮在水上）
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      ctx.beginPath(); ctx.roundRect(x - 3, ly + 3, w + 6, h + 5, 16); ctx.fill();
+
+      // 深棕木頭底部 + 描邊
+      ctx.fillStyle = '#78350f';
+      ctx.strokeStyle = '#451a03';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(x, ly + 4, w, h, 14); ctx.fill(); ctx.stroke();
+
+      // 樹皮主體
+      ctx.fillStyle = '#b45309';
+      ctx.beginPath(); ctx.roundRect(x, ly, w, h - 4, 14); ctx.fill(); ctx.stroke();
+
+      // 樹皮深淺條紋紋理
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x + 20, ly + h * 0.28); ctx.lineTo(x + w - 18, ly + h * 0.28);
+      ctx.moveTo(x + 26, ly + h * 0.56); ctx.lineTo(x + w - 24, ly + h * 0.56);
+      ctx.stroke();
+
+      // 左端清楚的淺黃年輪切面
       ctx.fillStyle = '#fde68a';
-      ctx.beginPath(); ctx.ellipse(x + 8, ly + (h - 4) / 2, 6, (h - 8) / 2, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#92400e'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.strokeStyle = '#451a03';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(x + 10, ly + (h - 4) / 2, 7, (h - 8) / 2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#b45309';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.ellipse(x + 10, ly + (h - 4) / 2, 3.2, (h - 15) / 2, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    function drawFinishGate(y, topY) {
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(0, topY, W, TILE + 1);
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(0, topY, W, 5);
+      ctx.fillRect(0, topY + TILE - 4, W, 5);
+      const sway = Math.sin(animTime * 4) * 2.5;
+      ctx.font = `${Math.floor(TILE * 0.58)}px "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('🏮', TILE * 1.1 + sway, y + 1);
+      ctx.fillText('🏮', W - TILE * 1.1 - sway, y + 1);
+
+      ctx.fillStyle = '#991b1b';
+      ctx.beginPath(); ctx.roundRect(W / 2 - TILE * 2.55, y - TILE * 0.3, TILE * 5.1, TILE * 0.6, 10); ctx.fill();
+      ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.font = `900 ${Math.floor(TILE * 0.33)}px "Noto Sans TC", sans-serif`;
+      ctx.fillStyle = '#fef08a';
+      ctx.fillText('2027 招財春聯門', W / 2, y + 2);
     }
 
     function drawSheep() {
       if (dead) return;
       if (invincibleTimer > 0 && Math.floor(animTime * 16) % 2 === 0) return;
       const cx = (player.x + 0.5) * TILE;
-      const hopArc = player.hopping ? Math.sin(player.hop * Math.PI) * (TILE * 0.5) : 0;
+      const hopArc = player.hopping ? Math.sin(player.hop * Math.PI) * (TILE * 0.52) : 0;
+      const stretch = player.hopping ? 1 + Math.sin(player.hop * Math.PI) * 0.14 : 1;
       const baseY = worldToScreenY(player.y);
       const cy = baseY - hopArc;
 
+      // 投影
       const s = 1 - hopArc / (TILE * 1.15);
-      ctx.fillStyle = 'rgba(0,0,0,0.2)';
-      ctx.beginPath(); ctx.ellipse(cx, baseY + TILE * 0.17, TILE * 0.32 * s, TILE * 0.12 * s, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.24)';
+      ctx.beginPath(); ctx.ellipse(cx, baseY + TILE * 0.18, TILE * 0.34 * s, TILE * 0.13 * s, 0, 0, Math.PI * 2); ctx.fill();
 
-      const r = TILE * 0.33;
-      // 雲朵捲毛外框
-      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2.2;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1 / stretch, stretch);
+
+      const r = TILE * 0.34;
+      // 可愛小腳
+      ctx.fillStyle = '#3b0764';
+      ctx.beginPath(); ctx.arc(-6, r * 0.78, 3.8, 0, Math.PI * 2); ctx.arc(6, r * 0.78, 3.8, 0, Math.PI * 2); ctx.fill();
+
+      // 深紫褐色清晰外輪廓（高辨識度）
+      ctx.fillStyle = '#4c1d95';
       for (let i = 0; i < 6; i++) {
         const a = (i / 6) * Math.PI * 2;
-        ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r * 0.52, cy + Math.sin(a) * r * 0.52, r * 0.52, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(Math.cos(a) * r * 0.52, Math.sin(a) * r * 0.52, r * 0.58, 0, Math.PI * 2); ctx.fill();
       }
-      ctx.beginPath(); ctx.arc(cx, cy, r * 0.85, 0, Math.PI * 2); ctx.fill();
-      // 可愛耳朵
-      ctx.fillStyle = '#fbcfe8';
-      ctx.beginPath();
-      ctx.ellipse(cx - r * 0.88, cy - r * 0.05, 7.5, 5, -0.35, 0, Math.PI * 2);
-      ctx.ellipse(cx + r * 0.88, cy - r * 0.05, 7.5, 5, 0.35, 0, Math.PI * 2);
-      ctx.fill();
+      // 澎澎白毛
+      ctx.fillStyle = '#ffffff';
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        ctx.beginPath(); ctx.arc(Math.cos(a) * r * 0.49, Math.sin(a) * r * 0.49, r * 0.48, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.85, 0, Math.PI * 2); ctx.fill();
+
+      // 粉嫩耳朵（含描邊）
+      ctx.fillStyle = '#fbcfe8'; ctx.strokeStyle = '#4c1d95'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(-r * 0.92, -r * 0.05, 8, 5, -0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(r * 0.92, -r * 0.05, 8, 5, 0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
       // 2027 招財金角
-      ctx.fillStyle = '#fbbf24'; ctx.strokeStyle = '#b45309'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(cx - r * 0.35, cy - r * 0.85, 4.5, 0, Math.PI * 2); ctx.arc(cx + r * 0.35, cy - r * 0.85, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      // 眼睛與腮紅
-      ctx.fillStyle = '#4c1d95';
-      ctx.beginPath(); ctx.arc(cx - 5.5, cy - 1.5, 2.7, 0, Math.PI * 2); ctx.arc(cx + 5.5, cy - 1.5, 2.7, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#f472b6';
-      ctx.beginPath(); ctx.arc(cx - 10, cy + 4, 3.5, 0, Math.PI * 2); ctx.arc(cx + 10, cy + 4, 3.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fbbf24'; ctx.strokeStyle = '#92400e'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(-r * 0.4, -r * 0.86, 4.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(r * 0.4, -r * 0.86, 4.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // 頭頂可愛小紅結
+      ctx.fillStyle = '#f43f5e';
+      ctx.beginPath(); ctx.arc(-3.8, -r * 0.72, 3.2, 0, Math.PI * 2); ctx.arc(3.8, -r * 0.72, 3.2, 0, Math.PI * 2); ctx.fill();
+
+      // 亮晶晶大眼睛與高光
+      ctx.fillStyle = '#2e1065';
+      ctx.beginPath(); ctx.arc(-5.8, -1.2, 3.1, 0, Math.PI * 2); ctx.arc(5.8, -1.2, 3.1, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(-6.6, -2.3, 1.2, 0, Math.PI * 2); ctx.arc(5, -2.3, 1.2, 0, Math.PI * 2); ctx.fill();
+
+      // 粉嫩腮紅與可愛小微笑
+      ctx.fillStyle = '#f9a8d4';
+      ctx.beginPath(); ctx.arc(-10.8, 4.2, 3.7, 0, Math.PI * 2); ctx.arc(10.8, 4.2, 3.7, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#4c1d95'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(0, 2.5, 2.8, 0.2, Math.PI - 0.2); ctx.stroke();
+
+      ctx.restore();
     }
 
     function draw() {
@@ -934,28 +1051,36 @@
         const topY = y - TILE / 2;
 
         if (lane.type === 'finish') {
-          ctx.fillStyle = '#ef4444'; ctx.fillRect(0, topY, W, TILE + 1);
-          ctx.fillStyle = '#fef08a';
-          for (let i = 0; i < COLS; i += 2) ctx.fillRect(i * TILE, topY, TILE, 7);
-          ctx.font = `900 ${Math.floor(TILE * 0.4)}px "Zen Maru Gothic", sans-serif`;
-          ctx.fillStyle = '#fef08a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText('🧧 2027 終點春聯門 🧧', W / 2, y + 3);
+          drawFinishGate(y, topY);
         } else if (lane.type === 'grass') {
           ctx.fillStyle = r % 2 === 0 ? t.grassA : t.grassB;
           ctx.fillRect(0, topY, W, TILE + 1);
+          ctx.fillStyle = t.tuft;
+          for (const g of lane.tufts) {
+            ctx.beginPath(); ctx.roundRect(g.x * TILE, y + g.yOff * TILE, 8, 3, 2); ctx.fill();
+          }
           for (const f of lane.flowers) {
-            ctx.fillStyle = f.c; ctx.beginPath(); ctx.arc(f.x * TILE, y + f.yOff * TILE, 3.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = f.c; ctx.beginPath(); ctx.arc(f.x * TILE, y + f.yOff * TILE, 3.6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(f.x * TILE, y + f.yOff * TILE, 1.4, 0, Math.PI * 2); ctx.fill();
           }
         } else if (lane.type === 'road') {
           ctx.fillStyle = r % 2 === 0 ? t.roadA : t.roadB;
           ctx.fillRect(0, topY, W, TILE + 1);
+          ctx.fillStyle = t.curb;
+          ctx.fillRect(0, topY, W, 3.5);
+          ctx.fillRect(0, topY + TILE - 3.5, W, 3.5);
           ctx.fillStyle = t.line;
-          for (let i = 0; i < COLS; i += 2) ctx.fillRect(i * TILE + 8, y - 2, TILE * 0.65, 4);
+          for (let i = 0; i < COLS; i += 2) {
+            ctx.beginPath(); ctx.roundRect(i * TILE + 8, y - 2, TILE * 0.65, 4, 2); ctx.fill();
+          }
         } else if (lane.type === 'water') {
           ctx.fillStyle = r % 2 === 0 ? t.waterA : t.waterB;
           ctx.fillRect(0, topY, W, TILE + 1);
-          ctx.fillStyle = 'rgba(255,255,255,0.38)';
-          const off = (animTime * 30 + r * 35) % (W + 60);
+          ctx.fillStyle = t.foam;
+          ctx.fillRect(0, topY, W, 3);
+          ctx.fillRect(0, topY + TILE - 3, W, 3);
+          ctx.fillStyle = 'rgba(255,255,255,0.42)';
+          const off = (animTime * 28 + r * 35) % (W + 60);
           ctx.beginPath(); ctx.roundRect(off - 30, y - 10, 28, 4, 2); ctx.roundRect((off + W * 0.5) % W - 20, y + 10, 24, 4, 2); ctx.fill();
         }
 
@@ -963,7 +1088,7 @@
         for (const item of lane.items) {
           if (item.collected) continue;
           const ix = (item.col + 0.5) * TILE, bob = Math.sin(animTime * 5 + item.col) * 3;
-          ctx.font = `${Math.floor(TILE * 0.56)}px "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+          ctx.font = `${Math.floor(TILE * 0.58)}px "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.fillText(item.kind === 'red' ? '🧧' : '🪙', ix, y + bob);
         }
@@ -987,7 +1112,6 @@
       requestAnimationFrame(loop);
     }
 
-    // 預覽背景
     for (let r = 0; r <= 20; r++) lanes.push(r < 2 || r % 3 === 0 ? makeGrassLane(r, false) : makeRoadLane(r));
     requestAnimationFrame(loop);
   </script>
