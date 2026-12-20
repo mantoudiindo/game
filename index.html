@@ -489,7 +489,7 @@
       { id: 10, name: '元宵終極門', steps: 44, speedMul: 1.95, carCount: 3, restEvery: 4, logBase: 1.95, theme: THEMES.lantern3 }
     ];
 
-    // 原創無版權可愛輕音樂
+    // 原創無版權可愛輕音樂（含 iOS 背景切回自動喚醒）
     let soundOn = true;
     let audioCtx = null;
     let bgmTimer = null;
@@ -505,7 +505,9 @@
     function ensureAudio() {
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        if (audioCtx && (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted')) {
+          audioCtx.resume();
+        }
       } catch (e) {}
     }
 
@@ -746,6 +748,8 @@
     }
 
     function revivePlayer() {
+      ensureAudio();
+      if (soundOn && !bgmTimer) startBGM();
       reviveUsedAllRun = true; dead = false; playing = true; invincibleTimer = 2.5;
       const lane = lanes[player.row];
       if (lane && lane.type === 'water') { player.row = Math.max(0, player.row - 1); player.y = player.row; }
@@ -758,6 +762,8 @@
     }
 
     function hardRestart() {
+      ensureAudio();
+      if (soundOn && !bgmTimer) startBGM();
       totalScore = 0; redPackets = 0; coins = 0;
       reviveUsedAllRun = false;
       trackEvent('game_start', { mode: 'hard_restart' });
@@ -780,6 +786,7 @@
     function tryMove(dir) {
       if (!playing || dead || won || player.hopping) return;
       ensureAudio();
+      if (soundOn && !bgmTimer) startBGM();
       let dc = 0, dr = 0;
       if (dir === 'up') dr = 1;
       else if (dir === 'right') dc = 1;
@@ -812,7 +819,11 @@
     });
 
     let touchStartX = 0, touchStartY = 0;
-    canvas.addEventListener('pointerdown', e => { touchStartX = e.clientX; touchStartY = e.clientY; });
+    canvas.addEventListener('pointerdown', e => {
+      ensureAudio();
+      if (soundOn && !bgmTimer && playing) startBGM();
+      touchStartX = e.clientX; touchStartY = e.clientY;
+    });
     canvas.addEventListener('pointerup', e => {
       const dx = e.clientX - touchStartX, dy = e.clientY - touchStartY;
       if (Math.hypot(dx, dy) < 22) { tryMove('up'); return; }
@@ -1157,6 +1168,20 @@
       draw();
       requestAnimationFrame(loop);
     }
+
+    // 從蝦皮或背景切回遊戲頁面時，自動喚醒 Safari 音效與背景音樂
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && soundOn) {
+        ensureAudio();
+        if (!bgmTimer) startBGM();
+      }
+    });
+    window.addEventListener('pageshow', () => {
+      if (soundOn) {
+        ensureAudio();
+        if (!bgmTimer) startBGM();
+      }
+    });
 
     for (let r = 0; r <= 20; r++) lanes.push(r < 2 || r % 3 === 0 ? makeGrassLane(r, false) : makeRoadLane(r));
     requestAnimationFrame(loop);
